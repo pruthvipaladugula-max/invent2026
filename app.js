@@ -684,7 +684,7 @@ function renderProjectCalendarSection(project) {
       if (data.reminders && data.reminders.length && data.terminationMilestone && data.terminationMilestone.terminationOffsetDays !== undefined) {
         hasAnyCalendar = true;
         var terminationDate = resolveOffsetDate(data.terminationMilestone.terminationOffsetDays);
-        html += '<div class="section-heading" style="margin-top:24px;">📧 Email Reminder Timeline — ' + escapeHtml(data.vendor || data.clientOrProject || data.counterparty || data.documentName) + '</div>';
+        html += '<div id="tour-reminder-anchor" class="section-heading" style="margin-top:24px;">📧 Email Reminder Timeline — ' + escapeHtml(data.vendor || data.clientOrProject || data.counterparty || data.documentName) + '</div>';
         html += '<div class="reminder-row">';
         data.reminders.forEach(function (rem) {
           var remDate = new Date(terminationDate);
@@ -729,14 +729,14 @@ function renderStaffingSection(project) {
 
         html += '<div class="section-subheading">' + docLabel + '</div>';
 
-        html += '<div class="section-heading">🧩 Resource Requirements</div>';
+        html += '<div id="tour-staffing-resources" class="section-heading">🧩 Resource Requirements</div>';
         html += '<table class="data-table"><thead><tr><th>Role</th><th>Headcount</th><th>Allocation</th><th>Skills Needed</th></tr></thead><tbody>';
         data.resourceRequirements.forEach(function (r) {
           html += '<tr><td>' + escapeHtml(r.role) + '</td><td>' + r.count + '</td><td>' + r.allocationPercent + '%</td><td>' + r.skillsNeeded.map(escapeHtml).join(', ') + '</td></tr>';
         });
         html += '</tbody></table>';
 
-        html += '<div class="section-heading">💡 Team Suggestions <span class="badge badge-neutral" style="text-transform:none;">Matched against current bandwidth</span></div>';
+        html += '<div id="tour-staffing-suggestions" class="section-heading">💡 Team Suggestions <span class="badge badge-neutral" style="text-transform:none;">Matched against current bandwidth</span></div>';
         var suggestions = computeTeamSuggestions(data.resourceRequirements, team.teamMembers);
         suggestions.forEach(function (s) {
           if (s.candidates.length === 0) {
@@ -757,7 +757,7 @@ function renderStaffingSection(project) {
     });
 
     if (hasStaffing) {
-      html += '<div class="section-heading">👥 Team Bandwidth <span class="badge badge-neutral" style="text-transform:none;">' + escapeHtml(team.sourceLabel) + '</span></div>';
+      html += '<div id="tour-staffing-bandwidth" class="section-heading">👥 Team Bandwidth <span class="badge badge-neutral" style="text-transform:none;">' + escapeHtml(team.sourceLabel) + '</span></div>';
       html += '<table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Allocated</th><th>Available</th></tr></thead><tbody>';
       team.teamMembers.forEach(function (m) {
         var availableHours = m.weeklyCapacityHours - m.allocatedHours;
@@ -774,7 +774,7 @@ function renderStaffingSection(project) {
       if (data.timeline && data.timeline.milestones && data.timeline.milestones.length) {
         hasTimeline = true;
         var docLabel = escapeHtml(data.clientOrProject || data.vendor || data.documentName);
-        html += '<div class="section-heading">🗓️ Milestone Timeline — ' + docLabel + '</div>';
+        html += '<div id="tour-staffing-timeline" class="section-heading">🗓️ Milestone Timeline — ' + docLabel + '</div>';
         html += '<div class="timeline">';
         data.timeline.milestones.forEach(function (m) {
           var mDate = resolveOffsetDate(m.offsetDays);
@@ -882,7 +882,7 @@ function renderProjectDetailPane() {
     Promise.all([delay(5000), renderProjectCalendarSection(project)]).then(function (results) {
       var calHtml = results[1];
       var html = renderOverallSummary(summary);
-      html += '<div class="section-heading">🔔 Contract Calendar &amp; Reminders</div>' + calHtml;
+      html += '<div id="tour-calendar-anchor" class="section-heading">🔔 Contract Calendar &amp; Reminders</div>' + calHtml;
       contractDetail.innerHTML = html;
     });
 
@@ -924,11 +924,17 @@ document.getElementById('logoutBtn').addEventListener('click', function (e) {
   window.location.href = 'index.html';
 });
 
+document.getElementById('restartTourBtn').addEventListener('click', function () {
+  if (typeof restartGuidedTour === 'function') restartGuidedTour();
+});
+
 document.getElementById('backToDashboard').addEventListener('click', function () {
   showView('dashboard');
 });
 
-renderClientsDashboard();
+renderClientsDashboard().then(function () {
+  if (typeof initGuidedTour === 'function') initGuidedTour();
+});
 
 // ---- Delegated clicks for in-contract actions (calendar sync, version switch, compare, file select, generate) ----
 contractDetail.addEventListener('click', function (e) {

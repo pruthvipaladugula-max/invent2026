@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tour.css">
 </head>
 <body>
 
@@ -15,9 +16,10 @@
       <img src="https://www.straive.com/wp-content/uploads/2024/12/Website-Logo-HD-1-172x48.png" alt="Straive logo">
     </div>
     <div class="header-spacer"></div>
+    <button class="tour-launch-btn" id="restartTourBtn" title="Take a guided tour">🗺️ Tour</button>
     <div class="user-box" id="userBox">
       <div class="user-avatar" id="userAvatar">A</div>
-      <span id="userLabel">Anand</span>
+      <span id="userLabel">Amit</span>
       <div class="user-menu" id="userMenu">
         <button id="logoutBtn">Log out</button>
       </div>
@@ -26,7 +28,7 @@
 
   <!-- Level 1: Dashboard view — all clients -->
   <div id="dashboardView">
-    <div class="greeting">Hello, <span id="userName">Anand</span> 👋</div>
+    <div class="greeting">Hello, <span id="userName">Amit</span> 👋</div>
     <div class="cards-row" id="clientsRow"></div>
   </div>
 
@@ -67,6 +69,7 @@
     </div>
   </div>
 
+  <script src="tour.js"></script>
   <script src="app.js"></script>
 
 </body>
