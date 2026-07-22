@@ -1,0 +1,50 @@
+{
+  "contractId": "acme-nimbus-nda",
+  "title": "Mutual NDA",
+  "vendor": "NimbusCloud Technologies Pvt Ltd",
+  "documentName": "Mutual_NDA_NimbusCloud.pdf",
+  "pdfPath": "assets/contracts/acme_nimbus_nda.pdf",
+  "contractType": "Mutual Non-Disclosure Agreement",
+  "reference": "NCT-NDA-2025-0091",
+  "extractionNote": "Extracted by ContractIQ from a 3-page PDF in 2.1s — 5 clauses parsed, 2 risk terms flagged.",
+
+  "confidentiality": {
+    "termYears": 3,
+    "expiryOffsetDays": 22,
+    "survivalNotes": "Trade secret provisions survive indefinitely; general confidential information expires 3 years after disclosure."
+  },
+
+  "permittedExclusions": [
+    "Information already public through no fault of the receiving party",
+    "Information independently developed without reference to the disclosed information",
+    "Information required to be disclosed by law or court order, with notice to the disclosing party"
+  ],
+
+  "remedies": [
+    {
+      "label": "Injunctive relief",
+      "detail": "Disclosing party may seek injunctive relief without posting bond, in addition to other available remedies.",
+      "severity": "medium"
+    },
+    {
+      "label": "Liquidated damages",
+      "detail": "Breach of confidentiality triggers liquidated damages of USD 25,000 per incident.",
+      "severity": "high"
+    }
+  ],
+
+  "riskFlags": [
+    {
+      "term": "Broad definition of Confidential Information",
+      "severity": "medium",
+      "excerpt": "\"Confidential Information\" means any and all information disclosed by either party, in any form, whether or not marked as confidential.",
+      "explanation": "The lack of a marking requirement means almost anything exchanged between the parties could later be claimed as confidential, making scope disputes more likely."
+    },
+    {
+      "term": "Indefinite survival for \"trade secrets\"",
+      "severity": "medium",
+      "excerpt": "Obligations with respect to trade secrets shall survive termination of this Agreement indefinitely.",
+      "explanation": "While standard for genuine trade secrets, this NDA does not define what qualifies as a trade secret versus general confidential information, so the indefinite tail could apply broadly."
+    }
+  ]
+}

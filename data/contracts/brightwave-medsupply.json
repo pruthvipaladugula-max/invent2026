@@ -1,0 +1,98 @@
+{
+  "contractId": "brightwave-medsupply",
+  "title": "Vendor Risk Monitor",
+  "vendor": "MedSupply Distribution Inc.",
+  "latestVersion": "v1",
+
+  "versions": [
+    {
+      "version": "v1",
+      "label": "Distribution Agreement",
+      "statusLabel": "Current",
+      "documentName": "Distribution_Agreement_MedSupply.pdf",
+      "pdfPath": "assets/contracts/brightwave_medsupply_distribution_agreement.pdf",
+      "contractType": "Medical Supply Distribution Agreement",
+      "reference": "BWH-MDA-2026-0027",
+      "effectiveDateOffsetDays": -260,
+      "extractionNote": "Extracted by ContractIQ from a 7-page PDF in 4.6s — 11 clauses parsed, 3 risk terms flagged.",
+
+      "paymentTerms": {
+        "cycle": "Net 60",
+        "amount": "USD 120,000 / quarter",
+        "lateFeePenalty": "1.25% per month, compounding, on any overdue balance",
+        "notes": "Pricing subject to annual formulary review."
+      },
+
+      "terminationMilestone": {
+        "noticePeriodDays": 90,
+        "terminationOffsetDays": 5,
+        "autoRenewal": true,
+        "autoRenewalTermMonths": 24,
+        "autoRenewalUplift": "5% rate increase on renewal",
+        "notes": "Notice of non-renewal must be given at least 90 days before term end, or the contract silently renews for another 24 months at a higher rate."
+      },
+
+      "penaltyClauses": [
+        {
+          "label": "Early termination penalty",
+          "detail": "35% of remaining contract value, due within 15 days of termination notice.",
+          "severity": "high"
+        },
+        {
+          "label": "Late payment penalty",
+          "detail": "1.25% per month compounding on any overdue balance.",
+          "severity": "medium"
+        },
+        {
+          "label": "Recall handling fee",
+          "detail": "Client bears logistics cost of any product recall communicated by Vendor, regardless of cause.",
+          "severity": "medium"
+        }
+      ],
+
+      "riskFlags": [
+        {
+          "term": "Auto-renewal clause with 90-day window",
+          "severity": "high",
+          "excerpt": "UNLESS CLIENT PROVIDES WRITTEN NOTICE OF NON-RENEWAL AT LEAST NINETY (90) DAYS PRIOR TO THE END OF THE THEN-CURRENT TERM, THIS AGREEMENT SHALL AUTOMATICALLY RENEW FOR AN ADDITIONAL TWENTY-FOUR (24) MONTHS...",
+          "explanation": "A 90-day notice window on a 24-month term is easy to miss and renews for a long additional period at +5%."
+        },
+        {
+          "term": "No SLA penalty for late medical supply delivery",
+          "severity": "high",
+          "excerpt": "Vendor shall use commercially reasonable efforts to fulfill orders within the standard lead time; delays shall not constitute a breach of this Agreement.",
+          "explanation": "For medical supplies, late delivery can have clinical impact — there is no financial or contractual penalty on Vendor for missed delivery windows."
+        },
+        {
+          "term": "Uncapped recall cost pass-through",
+          "severity": "medium",
+          "excerpt": "Client bears logistics cost of any product recall communicated by Vendor, regardless of cause.",
+          "explanation": "Client absorbs recall handling costs even when the recall is due to a Vendor manufacturing defect."
+        }
+      ],
+
+      "calendarEvents": [
+        {
+          "id": "brightwave-medsupply-renewal-notice",
+          "title": "Non-renewal notice deadline — MedSupply Distribution Agreement",
+          "type": "renewal_notice_deadline",
+          "offsetDays": -85,
+          "detail": "90-day notice window before term end has already passed — flagged as a missed window in this demo."
+        },
+        {
+          "id": "brightwave-medsupply-termination",
+          "title": "Contract term end / auto-renewal trigger — MedSupply",
+          "type": "termination",
+          "offsetDays": 5,
+          "detail": "Current term ends in days. Without prior notice, this auto-renews for another 24 months at +5%."
+        }
+      ],
+
+      "reminders": [
+        { "id": "brightwave-medsupply-rem-7", "daysBefore": 7, "channel": "email", "recipient": "procurement@brightwavehealth.org" },
+        { "id": "brightwave-medsupply-rem-2", "daysBefore": 2, "channel": "email", "recipient": "procurement@brightwavehealth.org" },
+        { "id": "brightwave-medsupply-rem-1", "daysBefore": 1, "channel": "email", "recipient": "procurement@brightwavehealth.org" }
+      ]
+    }
+  ]
+}

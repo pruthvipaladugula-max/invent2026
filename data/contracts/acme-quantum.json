@@ -1,0 +1,76 @@
+{
+  "contractId": "acme-quantum",
+  "title": "Pre-Signoff Review",
+  "documentName": "Draft_MSA_QuantumRetail_v3.pdf",
+  "pdfPath": "assets/contracts/acme_quantum_draft_msa.pdf",
+  "status": "Pending Signature — Under Legal Review",
+  "counterparty": "Quantum Retail Solutions Inc.",
+  "contractType": "Master Services Agreement (Draft v3)",
+  "reference": "QRS-MSA-2026-DRAFT-v3",
+  "extractionNote": "Extracted by ContractIQ from a 5-page draft in 3.8s — 7 clauses reviewed, 4 items flagged before signature.",
+
+  "paymentTerms": {
+    "cycle": "Net 15",
+    "amount": "Per Statement of Work, invoiced under this MSA",
+    "lateFeePenalty": "2% per month on unpaid, undisputed invoices",
+    "notes": "Disputes must be raised within 5 business days or invoices are deemed accepted in full."
+  },
+
+  "terminationMilestone": {
+    "noticePeriodDays": 90,
+    "autoRenewal": true,
+    "autoRenewalTermMonths": 24,
+    "notes": "24-month initial term, auto-renews for another 24 months unless 90 days notice is given — a long and easy-to-miss window."
+  },
+
+  "penaltyClauses": [
+    {
+      "label": "Early termination fee",
+      "detail": "50% of fees that would have been payable for the remainder of the then-current term.",
+      "severity": "high"
+    },
+    {
+      "label": "Late payment penalty",
+      "detail": "2% per month on unpaid, undisputed invoices.",
+      "severity": "medium"
+    }
+  ],
+
+  "reviewFlags": [
+    {
+      "category": "Risky Terminology",
+      "title": "Uncapped indemnity despite Provider's own negligence",
+      "excerpt": "Client shall indemnify Provider for any claims arising from Client's data, including claims caused in part by Provider's own acts or omissions.",
+      "severity": "high",
+      "recommendation": "Push back — indemnity obligations typically shouldn't cover the counterparty's own negligence."
+    },
+    {
+      "category": "Missed Clause",
+      "title": "Liability cap set unusually low",
+      "excerpt": "PROVIDER'S TOTAL LIABILITY... SHALL NOT EXCEED USD 10,000 IN THE AGGREGATE... EVEN IN CASES INVOLVING PROVIDER'S OWN NEGLIGENCE.",
+      "severity": "high",
+      "recommendation": "USD 10,000 is far below typical deal size for this engagement — negotiate a cap tied to fees paid (e.g. 12 months of fees)."
+    },
+    {
+      "category": "Risky Terminology",
+      "title": "Extended 90-day renewal notice window",
+      "excerpt": "CLIENT PROVIDES NOTICE OF NON-RENEWAL AT LEAST NINETY (90) DAYS BEFORE TERM END — longer than industry-standard 30-60 days.",
+      "severity": "medium",
+      "recommendation": "Flag internally and set a calendar reminder well ahead of the standard 60-day mark — this window is easy to miss."
+    },
+    {
+      "category": "Ambiguous Term",
+      "title": "Confidentiality survives indefinitely",
+      "excerpt": "Confidentiality obligations survive termination indefinitely, with no defined end date.",
+      "severity": "medium",
+      "recommendation": "Consider proposing a bounded survival period (e.g. 3-5 years) consistent with company standard terms."
+    },
+    {
+      "category": "Missed Clause",
+      "title": "Exclusivity clause with no defined carve-outs",
+      "excerpt": "Client shall not engage any other third-party provider for services substantially similar to those described herein without Provider's prior written consent.",
+      "severity": "low",
+      "recommendation": "Confirm this doesn't block existing vendor relationships or future competitive sourcing."
+    }
+  ]
+}

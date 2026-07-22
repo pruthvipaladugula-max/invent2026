@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ContractIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-box">
+      <img src="https://www.straive.com/wp-content/uploads/2024/12/Website-Logo-HD-1-172x48.png" alt="Straive logo">
+    </div>
+    <div class="header-spacer"></div>
+    <div class="user-box" id="userBox">
+      <div class="user-avatar" id="userAvatar">A</div>
+      <span id="userLabel">Anand</span>
+      <div class="user-menu" id="userMenu">
+        <button id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Level 1: Dashboard view — all clients -->
+  <div id="dashboardView">
+    <div class="greeting">Hello, <span id="userName">Anand</span> 👋</div>
+    <div class="cards-row" id="clientsRow"></div>
+  </div>
+
+  <!-- Level 2: Project view — all projects & contracts under a client (sidebar + top tabs + content) -->
+  <div id="projectView" class="project-view">
+    <div class="project-layout">
+      <div class="project-sidebar">
+        <button class="sidebar-back" id="backToDashboard">&larr; All clients</button>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-client-name" id="sidebarClientName">Client</div>
+        <div id="sidebarList"></div>
+      </div>
+      <div class="project-content">
+        <div class="contract-tabs" id="contractTabs"></div>
+        <div id="contractDetail"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chatbot-wrap">
+    <div class="chatbot-card" id="chatbotCard" title="AI Chatbot">
+      <div class="chatbot-icon">🤖</div>
+    </div>
+  </div>
+
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <span>AI Chatbot</span>
+      <div class="chat-header-actions">
+        <button id="chatKeyBtn" title="Change API key">🔑</button>
+        <button id="chatCloseBtn" title="Close">&times;</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" type="text" placeholder="Ask me anything...">
+      <button id="chatSendBtn">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

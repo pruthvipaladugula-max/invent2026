@@ -1,0 +1,260 @@
+{
+  "clients": [
+    {
+      "id": "acme-retail",
+      "name": "Acme Retail Holdings",
+      "industry": "Retail & E-commerce",
+      "initials": "AR",
+      "projects": [
+        {
+          "id": "acme-vendor-ops",
+          "name": "Vendor & Cloud Operations",
+          "description": "Ongoing vendor services contracts powering Acme's cloud infrastructure.",
+          "overallSummary": {
+            "headline": "NimbusCloud Vendor & Cloud Operations — Consolidated Overview",
+            "totalContractValue": "USD 48,000 / quarter (vendor) + USD 96,000 fixed (migration SOW)",
+            "activeDocuments": 4,
+            "keyRisks": [
+              { "severity": "high", "label": "Auto-renewal in 13 days", "detail": "NimbusCloud Vendor Agreement auto-renews for 12 months at +4% if no notice is given. Non-renewal window already missed." },
+              { "severity": "high", "label": "Early termination penalty: 40% of remaining value", "detail": "Exiting the NimbusCloud Vendor Agreement early costs 40% of remaining contract value due within 15 days." },
+              { "severity": "high", "label": "Capped liability, uncapped client indemnity", "detail": "Vendor liability is capped at 1 month of fees; client must indemnify vendor for third-party claims regardless of fault." },
+              { "severity": "medium", "label": "Data Residency Addendum pending — 3 flags", "detail": "Draft addendum has no named disaster-recovery region and undefined 'approved region'. Unsigned and under legal review." },
+              { "severity": "medium", "label": "NDA expires in ~22 days", "detail": "Mutual NDA confidentiality term ends soon. Trade secret provisions survive indefinitely without clear definition." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "NimbusCloud non-renewal notice", "detail": "Notice window already passed — auto-renewal imminent in 13 days", "urgency": "overdue" },
+              { "label": "NDA confidentiality expiry", "detail": "Expires in ~22 days from today", "urgency": "urgent" },
+              { "label": "Migration SOW — Workload Assessment milestone", "detail": "Due in ~26 days", "urgency": "normal" }
+            ],
+            "paymentSummary": "Net 45 quarterly invoicing for vendor services (USD 48K/quarter). Migration SOW billed Net 30 at milestones (USD 96K total). Late fees apply on both.",
+            "recommendedActions": [
+              "Urgently evaluate whether to renew or terminate the NimbusCloud Vendor Agreement — the notice window has passed.",
+              "Complete and sign the Data Residency Addendum with the named DR region added before the vendor agreement auto-renews.",
+              "Review NDA expiry and determine whether a renewal or new agreement is required."
+            ]
+          },
+          "contracts": [
+            { "id": "acme-nimbus", "name": "NimbusCloud Vendor Agreement", "type": "vendor", "dataFile": "data/contracts/acme-nimbus.json" },
+            { "id": "acme-nimbus-migration", "name": "NimbusCloud Migration SOW", "type": "engagement", "dataFile": "data/contracts/acme-nimbus-migration.json" },
+            { "id": "acme-nimbus-addendum", "name": "Data Residency Addendum (Draft)", "type": "presignoff", "dataFile": "data/contracts/acme-nimbus-addendum.json" },
+            { "id": "acme-nimbus-nda", "name": "Mutual NDA", "type": "nda", "dataFile": "data/contracts/acme-nimbus-nda.json" }
+          ]
+        },
+        {
+          "id": "acme-portal-revamp",
+          "name": "Customer Portal Revamp",
+          "description": "New engagement to rebuild Acme's customer self-service portal.",
+          "overallSummary": {
+            "headline": "Project Phoenix — Customer Portal Revamp Consolidated Overview",
+            "totalContractValue": "USD 32,000 / month retainer (est. ~5 months = USD 160,000 total)",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "medium", "label": "Bonus milestone at risk if Backend API slips", "detail": "USD 5,000 bonus forfeited if Milestones 2 or 3 miss their deadlines." },
+              { "severity": "medium", "label": "Unplanned scope changes could pull staff from other engagements", "detail": "Scope additions outside signed Change Orders are contractually risky." },
+              { "severity": "low", "label": "Wind-down fee on termination for cause", "detail": "2-week retainer fee payable if terminated for cause." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "Discovery & Architecture Sign-off", "detail": "Due in ~24 days", "urgency": "normal" },
+              { "label": "Backend API Complete (Bonus milestone)", "detail": "Due in ~60 days", "urgency": "normal" },
+              { "label": "Frontend Integration Complete (Bonus milestone)", "detail": "Due in ~95 days", "urgency": "normal" }
+            ],
+            "paymentSummary": "Net 30 monthly in arrears, USD 32,000/month retainer. USD 5,000 milestone bonus at risk if Milestones 2 or 3 slip.",
+            "recommendedActions": [
+              "Ensure Backend Developer and Frontend Developer allocations are confirmed before kickoff.",
+              "Lock in a Change Order process to avoid unplanned scope additions.",
+              "Track Milestone 2 (Backend API) proactively — bonus is tied to on-time delivery."
+            ]
+          },
+          "contracts": [
+            { "id": "acme-phoenix", "name": "Project Phoenix SOW", "type": "engagement", "dataFile": "data/contracts/acme-phoenix.json" }
+          ]
+        },
+        {
+          "id": "acme-legal-review",
+          "name": "Legal Pre-Signoff Queue",
+          "description": "Draft agreements awaiting legal review before signature.",
+          "overallSummary": {
+            "headline": "Quantum Retail Draft MSA — Pre-Signoff Consolidated Review",
+            "totalContractValue": "Per SOW under this MSA — not yet defined",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "high", "label": "Client indemnifies provider for provider's own negligence", "detail": "Uncapped indemnity obligation covers claims caused in part by the provider's own acts. Unusual and risky." },
+              { "severity": "high", "label": "USD 10,000 liability cap is far too low", "detail": "Provider's total liability is capped at USD 10,000 aggregate — far below expected deal size." },
+              { "severity": "medium", "label": "90-day renewal notice window — easy to miss", "detail": "24-month auto-renewal requires 90 days notice, longer than the industry standard 30–60 days." },
+              { "severity": "medium", "label": "Indefinite confidentiality survival", "detail": "Confidentiality obligations survive termination indefinitely with no defined end date." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "Legal review completion target", "detail": "Pending — no signed date yet", "urgency": "normal" }
+            ],
+            "paymentSummary": "Net 15 payment terms. 2% per month late fee on undisputed invoices. Disputes must be raised within 5 business days.",
+            "recommendedActions": [
+              "Do not sign until the USD 10,000 liability cap is renegotiated to reflect actual deal size.",
+              "Remove or narrow the indemnity clause covering provider's own negligence.",
+              "Set a calendar reminder for the 90-day renewal notice window once the agreement is executed."
+            ]
+          },
+          "contracts": [
+            { "id": "acme-quantum", "name": "Quantum Retail Draft MSA", "type": "presignoff", "dataFile": "data/contracts/acme-quantum.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "northwind-mfg",
+      "name": "Northwind Manufacturing",
+      "industry": "Industrial Manufacturing",
+      "initials": "NM",
+      "projects": [
+        {
+          "id": "northwind-supplier-logistics",
+          "name": "Supplier & Logistics",
+          "description": "Parts supply agreements for Northwind's production lines.",
+          "overallSummary": {
+            "headline": "SteelForge Supply Agreement — Consolidated Overview",
+            "totalContractValue": "USD 65,000 / month (standing purchase order)",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "high", "label": "Auto-renewal in 21 days — notice window missed", "detail": "45-day notice window already passed. Contract auto-renews for 12 months at +3% unless action taken." },
+              { "severity": "high", "label": "Exclusive supplier lock-in", "detail": "Sourcing from any alternate supplier during the term requires a 10% buy-out fee on annual contract value." },
+              { "severity": "medium", "label": "No delivery SLA penalty on vendor", "detail": "Vendor has no financial consequence for late deliveries, while client owes a shortfall fee if under-ordering." },
+              { "severity": "medium", "label": "Minimum order shortfall fee", "detail": "If quarterly orders fall below 80% of committed minimum, client pays the shortfall at full unit price." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "SteelForge contract term end / auto-renewal", "detail": "Renews in 21 days — notice window already passed", "urgency": "overdue" }
+            ],
+            "paymentSummary": "Net 30 monthly, USD 65,000/month standing PO. 1% per week compounding late fee. Volume-based pricing reviewed annually.",
+            "recommendedActions": [
+              "Immediately decide whether to renew or exit — the 45-day notice window has passed.",
+              "Negotiate delivery SLA penalties into the next contract term renewal.",
+              "Review minimum order commitments vs. actual production forecasts to avoid shortfall fees."
+            ]
+          },
+          "contracts": [
+            { "id": "northwind-steelforge", "name": "SteelForge Supply Agreement", "type": "vendor", "dataFile": "data/contracts/northwind-steelforge.json" }
+          ]
+        },
+        {
+          "id": "northwind-plant-automation",
+          "name": "Plant Automation Rollout",
+          "description": "Line 3 robotics integration engagement.",
+          "overallSummary": {
+            "headline": "Line 3 Robotics Integration — Consolidated Overview",
+            "totalContractValue": "USD 210,000 fixed fee across 4 milestones",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "medium", "label": "Non-refundable equipment orders", "detail": "Robotics hardware ordered on client's behalf is non-cancellable once placed — early termination cannot recover these costs." },
+              { "severity": "low", "label": "Schedule slip fee", "detail": "2% of remaining fee per week of delay caused by the contractor." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "Line Assessment & Design", "detail": "Due in ~22 days", "urgency": "normal" },
+              { "label": "Robotic Cell Procurement", "detail": "Due in ~45 days", "urgency": "normal" },
+              { "label": "Install & Integration", "detail": "Due in ~95 days", "urgency": "normal" }
+            ],
+            "paymentSummary": "Net 30 milestone-based, USD 210,000 total. Final 20% withheld until Go-Live sign-off. Non-refundable equipment orders apply.",
+            "recommendedActions": [
+              "Confirm Automation Engineer and Controls Engineer resourcing — no internal match exists, hiring/contracting required.",
+              "Ensure equipment orders are placed only after Line Assessment sign-off to minimize non-refundable exposure.",
+              "Track milestone dates closely — schedule slip fees apply to contractor-caused delays."
+            ]
+          },
+          "contracts": [
+            { "id": "northwind-automation", "name": "Line 3 Automation SOW", "type": "engagement", "dataFile": "data/contracts/northwind-automation.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brightwave-health",
+      "name": "BrightWave Health",
+      "industry": "Healthcare Services",
+      "initials": "BH",
+      "projects": [
+        {
+          "id": "brightwave-vendor-monitoring",
+          "name": "Vendor Risk Monitoring",
+          "description": "Medical supply vendor agreements under active risk monitoring.",
+          "overallSummary": {
+            "headline": "MedSupply Distribution Agreement — Consolidated Overview",
+            "totalContractValue": "USD 120,000 / quarter",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "high", "label": "Auto-renewal in 5 days — 90-day notice window missed", "detail": "Contract auto-renews for 24 months at +5%. The 90-day notice window has already passed." },
+              { "severity": "high", "label": "No SLA penalty for late medical supply delivery", "detail": "Vendor faces no financial consequence for missed delivery windows — significant clinical risk for a healthcare provider." },
+              { "severity": "medium", "label": "Uncapped recall cost pass-through", "detail": "Client absorbs logistics costs for any product recall, even when caused by a vendor manufacturing defect." },
+              { "severity": "high", "label": "Early termination penalty: 35% of remaining value", "detail": "Exiting the agreement early costs 35% of remaining contract value due within 15 days." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "MedSupply contract term end / auto-renewal", "detail": "Renews in 5 days — 90-day window already missed", "urgency": "overdue" }
+            ],
+            "paymentSummary": "Net 60 quarterly, USD 120,000/quarter. 1.25% per month compounding late fee. Annual formulary pricing review.",
+            "recommendedActions": [
+              "Immediately escalate the 5-day auto-renewal risk — a 24-month renewal at +5% represents significant financial exposure.",
+              "Negotiate delivery SLA penalties into the next term — late medical supplies carry clinical risk.",
+              "Challenge the uncapped recall cost pass-through clause during renewal negotiations."
+            ]
+          },
+          "contracts": [
+            { "id": "brightwave-medsupply", "name": "MedSupply Distribution Agreement", "type": "vendor", "dataFile": "data/contracts/brightwave-medsupply.json" }
+          ]
+        },
+        {
+          "id": "brightwave-portal-engagement",
+          "name": "Patient Portal Engagement",
+          "description": "New engagement to modernize the patient-facing portal.",
+          "overallSummary": {
+            "headline": "Patient Portal Modernization — Consolidated Overview",
+            "totalContractValue": "USD 38,000 / month retainer (est. ~5 months = USD 190,000 total)",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "high", "label": "Uncapped HIPAA liability for PHI exposure", "detail": "Any contractor-caused PHI exposure triggers full liability with no cap — critical healthcare compliance risk." },
+              { "severity": "medium", "label": "Bonus milestone at risk if Backend API slips", "detail": "USD 6,000 bonus forfeited if Milestones 2 or 3 miss their deadlines." },
+              { "severity": "low", "label": "Wind-down fee on termination for cause", "detail": "3-week retainer fee payable if terminated for cause." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "Requirements & HIPAA Compliance Review", "detail": "Due in ~30 days", "urgency": "normal" },
+              { "label": "Backend API Complete (Bonus milestone)", "detail": "Due in ~68 days", "urgency": "normal" },
+              { "label": "Frontend Integration Complete (Bonus milestone)", "detail": "Due in ~102 days", "urgency": "normal" }
+            ],
+            "paymentSummary": "Net 30 monthly in arrears, USD 38,000/month retainer. USD 6,000 milestone bonus at risk if Milestones 2 or 3 slip.",
+            "recommendedActions": [
+              "Ensure all team members handling PHI are HIPAA-trained before project kickoff.",
+              "Complete the HIPAA Compliance Review milestone on time — it gates all subsequent development.",
+              "Confirm resourcing for Backend Developer, Frontend Developer, and QA Engineer before kickoff."
+            ]
+          },
+          "contracts": [
+            { "id": "brightwave-portal", "name": "Patient Portal SOW", "type": "engagement", "dataFile": "data/contracts/brightwave-portal.json" }
+          ]
+        },
+        {
+          "id": "brightwave-legal-review",
+          "name": "Legal Pre-Signoff",
+          "description": "Draft agreements awaiting legal review before signature.",
+          "overallSummary": {
+            "headline": "Third-Party Analytics DPA — Pre-Signoff Consolidated Review",
+            "totalContractValue": "No separate fee — governed by parent MSA",
+            "activeDocuments": 1,
+            "keyRisks": [
+              { "severity": "high", "label": "10-business-day breach notification — too slow", "detail": "Processor must notify client within 10 business days of a data breach, far slower than the 72-hour regulatory standard." },
+              { "severity": "high", "label": "No client audit rights", "detail": "The draft contains no clause granting the client the right to audit the processor's data handling practices." },
+              { "severity": "high", "label": "Unrestricted sub-processor data transfers", "detail": "Processor may transfer personal data internationally to sub-processors without prior written approval." },
+              { "severity": "medium", "label": "'Reasonable security measures' undefined", "detail": "No defined security standard (e.g. ISO 27001, SOC 2 Type II) — leaves security obligations ambiguous." }
+            ],
+            "upcomingDeadlines": [
+              { "label": "Legal review completion target", "detail": "Pending — no signed date yet", "urgency": "normal" }
+            ],
+            "paymentSummary": "No separate fee under this DPA. Payment terms governed by parent Master Services Agreement.",
+            "recommendedActions": [
+              "Do not sign until breach notification is reduced to 72 hours.",
+              "Add annual audit rights or require SOC 2 Type II certification access.",
+              "Require written sub-processor approval rights before any international data transfers."
+            ]
+          },
+          "contracts": [
+            { "id": "brightwave-dpa", "name": "Third-Party Analytics Draft DPA", "type": "presignoff", "dataFile": "data/contracts/brightwave-dpa.json" }
+          ]
+        }
+      ]
+    }
+  ]
+}

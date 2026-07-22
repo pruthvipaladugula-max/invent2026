@@ -1,0 +1,56 @@
+{
+  "contractId": "acme-nimbus-addendum",
+  "title": "Pre-Signoff Review",
+  "documentName": "Draft_DataResidency_Addendum_NimbusCloud.pdf",
+  "pdfPath": "assets/contracts/acme_nimbus_addendum.pdf",
+  "status": "Pending Signature — Under Legal Review",
+  "counterparty": "NimbusCloud Technologies Pvt Ltd",
+  "contractType": "Data Residency Addendum (Draft v1)",
+  "reference": "NCT-ADD-2026-DRAFT-v1",
+  "extractionNote": "Extracted by ContractIQ from a 3-page draft in 2.4s — 4 clauses reviewed, 3 items flagged before signature.",
+
+  "paymentTerms": {
+    "cycle": "N/A — addendum to existing Vendor Services Agreement",
+    "amount": "Governed by the parent Vendor Services Agreement",
+    "lateFeePenalty": "Not applicable under this addendum",
+    "notes": "This addendum only modifies data residency and storage-location terms of the parent agreement."
+  },
+
+  "terminationMilestone": {
+    "noticePeriodDays": 60,
+    "autoRenewal": false,
+    "notes": "Terminates automatically upon termination of the parent Vendor Services Agreement."
+  },
+
+  "penaltyClauses": [
+    {
+      "label": "Non-compliance remediation cost",
+      "detail": "If Vendor stores data outside the approved region, Client may require remediation at Vendor's cost within 30 days.",
+      "severity": "medium"
+    }
+  ],
+
+  "reviewFlags": [
+    {
+      "category": "Missed Clause",
+      "title": "No named backup data-center region",
+      "excerpt": "Vendor shall store Client data primarily within the approved region, with disaster-recovery replication as Vendor deems appropriate.",
+      "severity": "high",
+      "recommendation": "Require Vendor to name the specific disaster-recovery region in writing rather than leaving it to Vendor's discretion."
+    },
+    {
+      "category": "Risky Terminology",
+      "title": "\"Approved region\" not defined in this draft",
+      "excerpt": "References to the \"approved region\" throughout this Addendum are not defined within the document itself.",
+      "severity": "medium",
+      "recommendation": "Add an explicit definition or schedule listing the approved region(s) by name."
+    },
+    {
+      "category": "Ambiguous Term",
+      "title": "30-day remediation window may be too short for a full migration",
+      "excerpt": "Client may require remediation at Vendor's cost within 30 days.",
+      "severity": "low",
+      "recommendation": "Confirm 30 days is realistic for a cross-region data migration, or negotiate a phased remediation plan."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "contractId": "northwind-automation",
+  "title": "New Engagement Resourcing",
+  "documentName": "Statement_of_Work_LineThreeAutomation.pdf",
+  "pdfPath": "assets/contracts/northwind_automation_sow.pdf",
+  "clientOrProject": "Plant Automation Rollout — Line 3 Robotics Integration",
+  "contractType": "Statement of Work",
+  "reference": "NW-SOW-2026-0044",
+  "extractionNote": "Extracted by ContractIQ from a 3-page SOW in 2.7s — 3 roles, 4 milestones identified.",
+
+  "paymentTerms": {
+    "cycle": "Net 30, milestone-based",
+    "amount": "USD 210,000 fixed fee across 4 milestones",
+    "lateFeePenalty": "1% per week on unpaid milestone invoices",
+    "notes": "Final 20% withheld until Go-Live sign-off."
+  },
+
+  "terminationMilestone": {
+    "noticePeriodDays": 21,
+    "notes": "Either party may terminate for convenience with 21 days notice; committed equipment orders are non-refundable."
+  },
+
+  "penaltyClauses": [
+    {
+      "label": "Non-refundable equipment orders",
+      "detail": "Robotics hardware ordered on Client's behalf is non-cancellable once placed.",
+      "severity": "medium"
+    },
+    {
+      "label": "Schedule slip fee",
+      "detail": "2% of remaining fee per week of delay caused by Contractor.",
+      "severity": "low"
+    }
+  ],
+
+  "timeline": {
+    "kickoffOffsetDays": 8,
+    "endOffsetDays": 132,
+    "milestones": [
+      { "id": "m1", "name": "Line Assessment & Design", "offsetDays": 22, "description": "Current Line 3 layout assessed and automation design finalized." },
+      { "id": "m2", "name": "Robotic Cell Procurement", "offsetDays": 45, "description": "Robotic cells and safety enclosures ordered and staged." },
+      { "id": "m3", "name": "Install & Integration", "offsetDays": 95, "description": "Cells installed and integrated with the existing PLC network." },
+      { "id": "m4", "name": "Go-Live & Handover", "offsetDays": 132, "description": "Line 3 automation live, operators trained, documentation handed over." }
+    ]
+  },
+
+  "resourceRequirements": [
+    { "role": "Automation Engineer", "count": 2, "allocationPercent": 100, "skillsNeeded": ["PLC Programming", "Robotics Integration"] },
+    { "role": "Controls Engineer", "count": 1, "allocationPercent": 80, "skillsNeeded": ["Industrial Controls", "Safety Systems"] },
+    { "role": "Project Manager", "count": 1, "allocationPercent": 30, "skillsNeeded": ["Stakeholder Management"] }
+  ],
+
+  "reminders": [
+    { "id": "northwind-automation-rem-m1", "milestoneId": "m1", "daysBefore": 2, "channel": "email", "recipient": "ops-pmo@northwindmfg.com" },
+    { "id": "northwind-automation-rem-m2", "milestoneId": "m2", "daysBefore": 2, "channel": "email", "recipient": "ops-pmo@northwindmfg.com" }
+  ]
+}

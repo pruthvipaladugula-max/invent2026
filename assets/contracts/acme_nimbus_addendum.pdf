@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1610 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 60 715.2 Tm
+(DATA RESIDENCY ADDENDUM \(DRAFT - v1, PENDING SIGNATURE\)) Tj
+/F1 10.5 Tf
+1 0 0 1 60 690.4 Tm
+(Addendum to the Vendor Services Agreement \(Reference NCT-VSA-2026-0142\) between Acme Retail) Tj
+/F1 10.5 Tf
+1 0 0 1 60 674.9 Tm
+(Holdings \("Client"\) and NimbusCloud Technologies Pvt Ltd \("Vendor"\). Draft Reference: NCT-) Tj
+/F1 10.5 Tf
+1 0 0 1 60 659.4 Tm
+(ADD-2026-DRAFT-v1. STATUS: Not yet executed - under legal review.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 634.6 Tm
+(1. Purpose) Tj
+/F1 10.5 Tf
+1 0 0 1 60 619.1 Tm
+(This Addendum modifies the parent Vendor Services Agreement solely with respect to data) Tj
+/F1 10.5 Tf
+1 0 0 1 60 603.6 Tm
+(residency and storage-location terms.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 578.8 Tm
+(2. Data Storage Location) Tj
+/F1 10.5 Tf
+1 0 0 1 60 563.3 Tm
+(Vendor shall store Client data primarily within the approved region, with disaster-recovery) Tj
+/F1 10.5 Tf
+1 0 0 1 60 547.8 Tm
+(replication as Vendor deems appropriate.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 523 Tm
+(3. Remediation) Tj
+/F1 10.5 Tf
+1 0 0 1 60 507.5 Tm
+(If Vendor stores Client data outside the approved region, Client may require remediation at) Tj
+/F1 10.5 Tf
+1 0 0 1 60 492 Tm
+(Vendor's cost within thirty \(30\) days of written notice.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 467.2 Tm
+(4. Term) Tj
+/F1 10.5 Tf
+1 0 0 1 60 451.7 Tm
+(This Addendum terminates automatically upon termination of the parent Vendor Services) Tj
+/F1 10.5 Tf
+1 0 0 1 60 436.2 Tm
+(Agreement and otherwise follows the notice provisions of that Agreement.) Tj
+/F1 10.5 Tf
+1 0 0 1 60 411.4 Tm
+([DRAFT - NOT YET SIGNED BY EITHER PARTY]) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /Resources << /Font << /F1 1 0 R >> >> /MediaBox [0 0 612 792] /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+6 0 obj
+<< /Title (Draft Data Residency Addendum - NimbusCloud) /Producer (ContractIQ Demo Generator) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000001741 00000 n 
+0000001867 00000 n 
+0000001926 00000 n 
+0000001975 00000 n 
+trailer
+<< /Size 7 /Root 5 0 R /Info 6 0 R >>
+startxref
+2087
+%%EOF

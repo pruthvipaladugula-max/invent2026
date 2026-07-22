@@ -1,0 +1,98 @@
+{
+  "contractId": "northwind-steelforge",
+  "title": "Vendor Risk Monitor",
+  "vendor": "SteelForge Parts Supply Co.",
+  "latestVersion": "v1",
+
+  "versions": [
+    {
+      "version": "v1",
+      "label": "Supply Agreement",
+      "statusLabel": "Current",
+      "documentName": "Supply_Agreement_SteelForge.pdf",
+      "pdfPath": "assets/contracts/northwind_steelforge_supply_agreement.pdf",
+      "contractType": "Parts Supply Agreement",
+      "reference": "NW-SFA-2026-0012",
+      "effectiveDateOffsetDays": -160,
+      "extractionNote": "Extracted by ContractIQ from a 5-page PDF in 3.9s — 9 clauses parsed, 3 risk terms flagged.",
+
+      "paymentTerms": {
+        "cycle": "Net 30",
+        "amount": "USD 65,000 / month, standing purchase order",
+        "lateFeePenalty": "1% per week, compounding, on any overdue balance",
+        "notes": "Volume-based pricing tier reviewed annually."
+      },
+
+      "terminationMilestone": {
+        "noticePeriodDays": 45,
+        "terminationOffsetDays": 21,
+        "autoRenewal": true,
+        "autoRenewalTermMonths": 12,
+        "autoRenewalUplift": "3% rate increase on renewal",
+        "notes": "Notice of non-renewal must be given at least 45 days before term end, or the contract silently renews for another 12 months at a higher rate."
+      },
+
+      "penaltyClauses": [
+        {
+          "label": "Early termination penalty",
+          "detail": "25% of remaining contract value, due within 30 days of termination notice.",
+          "severity": "medium"
+        },
+        {
+          "label": "Exclusive supply lock-in",
+          "detail": "Client may not source equivalent parts from an alternate supplier during the term without a 10% buy-out fee.",
+          "severity": "high"
+        },
+        {
+          "label": "Minimum order shortfall fee",
+          "detail": "If quarterly order volume falls below 80% of the committed minimum, Client pays the shortfall at full unit price.",
+          "severity": "medium"
+        }
+      ],
+
+      "riskFlags": [
+        {
+          "term": "Auto-renewal clause",
+          "severity": "high",
+          "excerpt": "UNLESS EITHER PARTY PROVIDES WRITTEN NOTICE OF NON-RENEWAL AT LEAST FORTY-FIVE (45) DAYS PRIOR TO THE END OF THE THEN-CURRENT TERM, THIS AGREEMENT SHALL AUTOMATICALLY RENEW...",
+          "explanation": "Silent 12-month auto-renewal with a 3% uplift if the 45-day notice window is missed."
+        },
+        {
+          "term": "Exclusive supplier lock-in",
+          "severity": "high",
+          "excerpt": "Client shall not procure substantially similar parts from any alternate supplier during the Term without payment of a buy-out fee equal to 10% of the annual contract value.",
+          "explanation": "Prevents switching suppliers even if SteelForge's pricing or lead times become uncompetitive, without an explicit exit cost."
+        },
+        {
+          "term": "No delivery-delay penalty on Vendor",
+          "severity": "medium",
+          "excerpt": "Vendor shall use commercially reasonable efforts to meet delivery schedules; delays shall not constitute a breach of this Agreement.",
+          "explanation": "Vendor faces no financial consequence for late deliveries, while Client still owes a shortfall fee if it under-orders."
+        }
+      ],
+
+      "calendarEvents": [
+        {
+          "id": "northwind-steelforge-renewal-notice",
+          "title": "Non-renewal notice deadline — SteelForge Supply Agreement",
+          "type": "renewal_notice_deadline",
+          "offsetDays": -24,
+          "detail": "45-day notice window before term end has already passed — flagged as a missed window in this demo."
+        },
+        {
+          "id": "northwind-steelforge-termination",
+          "title": "Contract term end / auto-renewal trigger — SteelForge",
+          "type": "termination",
+          "offsetDays": 21,
+          "detail": "Current 12-month term ends. Without prior notice, this auto-renews for another 12 months at +3%."
+        }
+      ],
+
+      "reminders": [
+        { "id": "northwind-steelforge-rem-7", "daysBefore": 7, "channel": "email", "recipient": "procurement@northwindmfg.com" },
+        { "id": "northwind-steelforge-rem-2", "daysBefore": 2, "channel": "email", "recipient": "procurement@northwindmfg.com" },
+        { "id": "northwind-steelforge-rem-1", "daysBefore": 1, "channel": "email", "recipient": "procurement@northwindmfg.com" }
+      ]
+    }
+  ]
+}
