@@ -1,0 +1,127 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2938 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 60 715.2 Tm
+(STATEMENT OF WORK) Tj
+/F1 10.5 Tf
+1 0 0 1 60 690.4 Tm
+(Project: Project Phoenix - Customer Portal Revamp. Between Straive Corp \("Client"\) and) Tj
+/F1 10.5 Tf
+1 0 0 1 60 674.9 Tm
+(Bluewave Digital Solutions LLP \("Contractor"\). SOW Reference: BWD-SOW-2026-0037.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 650.1 Tm
+(1. Project Overview) Tj
+/F1 10.5 Tf
+1 0 0 1 60 634.6 Tm
+(Contractor shall design, build, and deliver a revamped customer-facing self-service portal,) Tj
+/F1 10.5 Tf
+1 0 0 1 60 619.1 Tm
+(including a new authentication layer, dashboard redesign, and API integration with the) Tj
+/F1 10.5 Tf
+1 0 0 1 60 603.6 Tm
+(Client's billing system.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 578.8 Tm
+(2. Staffing Plan) Tj
+/F1 10.5 Tf
+1 0 0 1 60 563.3 Tm
+(Contractor shall provide the following roles for the duration of the engagement: two \(2\)) Tj
+/F1 10.5 Tf
+1 0 0 1 60 547.8 Tm
+(Backend Developers \(Node.js / API design\), one \(1\) Frontend Developer \(React\), and one \(1\)) Tj
+/F1 10.5 Tf
+1 0 0 1 60 532.3 Tm
+(QA Engineer \(automation testing\). All resources are expected at 100% allocation unless) Tj
+/F1 10.5 Tf
+1 0 0 1 60 516.8 Tm
+(otherwise agreed in writing.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 492 Tm
+(3. Timeline and Milestones) Tj
+/F1 10.5 Tf
+1 0 0 1 60 476.5 Tm
+(Kickoff: 01 August 2026. Milestone 1 - Discovery & Architecture Sign-off: 15 August 2026.) Tj
+/F1 10.5 Tf
+1 0 0 1 60 461 Tm
+(Milestone 2 - Backend API Complete: 20 September 2026. Milestone 3 - Frontend Integration) Tj
+/F1 10.5 Tf
+1 0 0 1 60 445.5 Tm
+(Complete: 25 October 2026. Milestone 4 - UAT Sign-off: 20 November 2026. Final Delivery: 15) Tj
+/F1 10.5 Tf
+1 0 0 1 60 430 Tm
+(December 2026.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 405.2 Tm
+(4. Payment Terms) Tj
+/F1 10.5 Tf
+1 0 0 1 60 389.7 Tm
+(Client shall pay Contractor a fixed monthly retainer of USD 32,000, invoiced monthly in) Tj
+/F1 10.5 Tf
+1 0 0 1 60 374.2 Tm
+(arrears, payable Net 30. Milestone-based bonus payments of USD 5,000 apply upon on-time) Tj
+/F1 10.5 Tf
+1 0 0 1 60 358.7 Tm
+(completion of Milestones 2 and 3.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 333.9 Tm
+(5. Change Management) Tj
+/F1 10.5 Tf
+1 0 0 1 60 318.4 Tm
+(Any change to scope, timeline, or staffing must be documented via a signed Change Order.) Tj
+/F1 10.5 Tf
+1 0 0 1 60 302.9 Tm
+(Unplanned scope additions may result in resource reallocation from other active engagements.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 278.1 Tm
+(6. Termination) Tj
+/F1 10.5 Tf
+1 0 0 1 60 262.6 Tm
+(Either party may terminate this SOW for cause with thirty \(30\) days written notice. Client) Tj
+/F1 10.5 Tf
+1 0 0 1 60 247.1 Tm
+(shall be liable for all fees accrued through the termination effective date plus a wind-down) Tj
+/F1 10.5 Tf
+1 0 0 1 60 231.6 Tm
+(fee equal to two \(2\) weeks of retainer.) Tj
+/F1 10.5 Tf
+1 0 0 1 60 206.8 Tm
+(IN WITNESS WHEREOF, the parties have executed this Statement of Work as of the date first) Tj
+/F1 10.5 Tf
+1 0 0 1 60 191.3 Tm
+(written above.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /Resources << /Font << /F1 1 0 R >> >> /MediaBox [0 0 612 792] /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+6 0 obj
+<< /Title (Statement of Work - Project Phoenix) /Producer (ContractIQ Demo Generator) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000003069 00000 n 
+0000003195 00000 n 
+0000003254 00000 n 
+0000003303 00000 n 
+trailer
+<< /Size 7 /Root 5 0 R /Info 6 0 R >>
+startxref
+3407
+%%EOF

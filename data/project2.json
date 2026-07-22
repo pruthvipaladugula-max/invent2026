@@ -1,0 +1,59 @@
+{
+  "projectKey": "project2",
+  "title": "New Engagement Resourcing",
+  "documentName": "Statement_of_Work_ProjectPhoenix.pdf",
+  "pdfPath": "assets/contracts/project2_statement_of_work.pdf",
+  "clientOrProject": "Project Phoenix — Customer Portal Revamp",
+  "contractType": "Statement of Work",
+  "reference": "BWD-SOW-2026-0037",
+  "extractionNote": "Extracted by ContractIQ from a 4-page SOW in 3.1s — 4 roles, 4 milestones identified.",
+
+  "paymentTerms": {
+    "cycle": "Net 30, monthly in arrears",
+    "amount": "USD 32,000 / month retainer",
+    "lateFeePenalty": "Milestone bonus of USD 5,000 forfeited if Milestones 2 or 3 slip.",
+    "notes": "Bonus payments tied to on-time completion of Milestones 2 and 3."
+  },
+
+  "terminationMilestone": {
+    "noticePeriodDays": 30,
+    "notes": "Either party may terminate for cause with 30 days notice; a 2-week retainer wind-down fee applies."
+  },
+
+  "penaltyClauses": [
+    {
+      "label": "Wind-down fee",
+      "detail": "Equal to 2 weeks of retainer, payable on termination for cause.",
+      "severity": "low"
+    },
+    {
+      "label": "Unplanned scope change",
+      "detail": "Scope additions outside signed Change Orders may pull staff from other active engagements.",
+      "severity": "medium"
+    }
+  ],
+
+  "timeline": {
+    "kickoffOffsetDays": 10,
+    "endOffsetDays": 146,
+    "milestones": [
+      { "id": "m1", "name": "Discovery & Architecture Sign-off", "offsetDays": 24, "description": "Requirements, architecture, and API contract finalized." },
+      { "id": "m2", "name": "Backend API Complete", "offsetDays": 60, "description": "Core backend services delivered and integration-tested. Bonus-eligible." },
+      { "id": "m3", "name": "Frontend Integration Complete", "offsetDays": 95, "description": "Frontend consumes backend APIs end-to-end. Bonus-eligible." },
+      { "id": "m4", "name": "UAT Sign-off", "offsetDays": 121, "description": "Client user-acceptance testing completed and approved." },
+      { "id": "m5", "name": "Final Delivery", "offsetDays": 146, "description": "Production go-live and handover." }
+    ]
+  },
+
+  "resourceRequirements": [
+    { "role": "Backend Developer", "count": 2, "allocationPercent": 100, "skillsNeeded": ["Node.js", "API Design"] },
+    { "role": "Frontend Developer", "count": 1, "allocationPercent": 100, "skillsNeeded": ["React", "TypeScript"] },
+    { "role": "QA Engineer", "count": 1, "allocationPercent": 60, "skillsNeeded": ["Automation Testing"] },
+    { "role": "Project Manager", "count": 1, "allocationPercent": 40, "skillsNeeded": ["Stakeholder Management"] }
+  ],
+
+  "reminders": [
+    { "id": "p2-rem-m1", "milestoneId": "m1", "daysBefore": 2, "channel": "email", "recipient": "pm-office@straive.com" },
+    { "id": "p2-rem-m2", "milestoneId": "m2", "daysBefore": 2, "channel": "email", "recipient": "pm-office@straive.com" }
+  ]
+}

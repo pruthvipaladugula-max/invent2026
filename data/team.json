@@ -1,0 +1,41 @@
+{
+  "sourceLabel": "Imported from Team_Bandwidth.xlsx — synced 22 Jul 2026",
+  "teamMembers": [
+    {
+      "id": "aditi-sharma",
+      "name": "Aditi Sharma",
+      "role": "Backend Developer",
+      "email": "aditi.sharma@straive.com",
+      "weeklyCapacityHours": 40,
+      "allocatedHours": 25,
+      "skills": ["Node.js", "Java", "API Design", "PostgreSQL"]
+    },
+    {
+      "id": "rohan-verma",
+      "name": "Rohan Verma",
+      "role": "Frontend Developer",
+      "email": "rohan.verma@straive.com",
+      "weeklyCapacityHours": 40,
+      "allocatedHours": 32,
+      "skills": ["React", "TypeScript", "UI/UX", "Accessibility"]
+    },
+    {
+      "id": "neha-kapoor",
+      "name": "Neha Kapoor",
+      "role": "QA Engineer",
+      "email": "neha.kapoor@straive.com",
+      "weeklyCapacityHours": 40,
+      "allocatedHours": 18,
+      "skills": ["Automation Testing", "Selenium", "Test Planning"]
+    },
+    {
+      "id": "karan-singh",
+      "name": "Karan Singh",
+      "role": "Project Manager",
+      "email": "karan.singh@straive.com",
+      "weeklyCapacityHours": 40,
+      "allocatedHours": 30,
+      "skills": ["Stakeholder Management", "Agile Delivery", "Risk Tracking"]
+    }
+  ]
+}
