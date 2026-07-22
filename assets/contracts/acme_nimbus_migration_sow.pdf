@@ -1,0 +1,112 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2329 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 60 715.2 Tm
+(STATEMENT OF WORK) Tj
+/F1 10.5 Tf
+1 0 0 1 60 690.4 Tm
+(Project: NimbusCloud Migration Engagement. Between Acme Retail Holdings \("Client"\) and) Tj
+/F1 10.5 Tf
+1 0 0 1 60 674.9 Tm
+(NimbusCloud Technologies Pvt Ltd \("Contractor"\). SOW Reference: NCT-SOW-2026-0058.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 650.1 Tm
+(1. Project Overview) Tj
+/F1 10.5 Tf
+1 0 0 1 60 634.6 Tm
+(Contractor shall assess, plan, and execute migration of Client's remaining on-premises) Tj
+/F1 10.5 Tf
+1 0 0 1 60 619.1 Tm
+(workloads onto the NimbusCloud platform, in two production migration waves.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 594.3 Tm
+(2. Staffing Plan) Tj
+/F1 10.5 Tf
+1 0 0 1 60 578.8 Tm
+(Contractor shall provide one \(1\) Backend Developer at 60% allocation, one \(1\) QA Engineer at) Tj
+/F1 10.5 Tf
+1 0 0 1 60 563.3 Tm
+(40% allocation, and a Project Manager at partial allocation for the duration of the) Tj
+/F1 10.5 Tf
+1 0 0 1 60 547.8 Tm
+(engagement.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 523 Tm
+(3. Timeline and Milestones) Tj
+/F1 10.5 Tf
+1 0 0 1 60 507.5 Tm
+(Kickoff: within 12 days of signing. Milestone 1 - Workload Assessment: day 26. Milestone 2 -) Tj
+/F1 10.5 Tf
+1 0 0 1 60 492 Tm
+(Non-Prod Migration: day 58. Milestone 3 - Prod Migration Wave 1: day 98. Milestone 4 - Prod) Tj
+/F1 10.5 Tf
+1 0 0 1 60 476.5 Tm
+(Migration Wave 2 & Handover: day 140.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 451.7 Tm
+(4. Payment Terms) Tj
+/F1 10.5 Tf
+1 0 0 1 60 436.2 Tm
+(Client shall pay Contractor a fixed fee of USD 96,000 across four milestone-based invoices,) Tj
+/F1 10.5 Tf
+1 0 0 1 60 420.7 Tm
+(payable Net 30.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 395.9 Tm
+(5. Rollback Responsibility) Tj
+/F1 10.5 Tf
+1 0 0 1 60 380.4 Tm
+(If a migrated workload must be rolled back to its prior environment due to Contractor error,) Tj
+/F1 10.5 Tf
+1 0 0 1 60 364.9 Tm
+(Contractor shall bear the cost of the rollback.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 340.1 Tm
+(6. Termination) Tj
+/F1 10.5 Tf
+1 0 0 1 60 324.6 Tm
+(Either party may terminate this SOW for convenience with twenty-one \(21\) days written) Tj
+/F1 10.5 Tf
+1 0 0 1 60 309.1 Tm
+(notice. Work completed through the termination date remains payable.) Tj
+/F1 10.5 Tf
+1 0 0 1 60 284.3 Tm
+(IN WITNESS WHEREOF, the parties have executed this Statement of Work as of the date first) Tj
+/F1 10.5 Tf
+1 0 0 1 60 268.8 Tm
+(written above.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /Resources << /Font << /F1 1 0 R >> >> /MediaBox [0 0 612 792] /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+6 0 obj
+<< /Title (Statement of Work - NimbusCloud Migration) /Producer (ContractIQ Demo Generator) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002460 00000 n 
+0000002586 00000 n 
+0000002645 00000 n 
+0000002694 00000 n 
+trailer
+<< /Size 7 /Root 5 0 R /Info 6 0 R >>
+startxref
+2804
+%%EOF

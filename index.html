@@ -11,6 +11,7 @@
     --brand: #0f6cbd;
     --brand-dark: #0a4f8f;
     --brand-light: #eaf3fb;
+    --accent: #33c2c9;
     --ink: #1f2937;
     --muted: #6b7280;
   }
@@ -36,45 +37,102 @@
     flex-direction: column;
     justify-content: center;
     padding: 64px 64px;
-    background: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.14), transparent 45%),
-                linear-gradient(150deg, var(--brand) 0%, var(--brand-dark) 70%);
+    background: linear-gradient(160deg, #0a4f8f 0%, #0f6cbd 48%, #135e9c 78%, #0a3f70 100%);
     color: #fff;
     overflow: hidden;
   }
-  .brand-panel::before {
-    content: '';
+  .glow {
     position: absolute;
-    width: 420px;
-    height: 420px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-    top: -140px;
-    right: -140px;
+    filter: blur(55px);
+    pointer-events: none;
+    animation: blobFloat 12s ease-in-out infinite;
   }
-  .brand-panel::after {
-    content: '';
+  .glow.g1 {
+    width: 380px;
+    height: 380px;
+    top: -120px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(255,255,255,0.30), rgba(255,255,255,0) 70%);
+  }
+  .glow.g2 {
+    width: 320px;
+    height: 320px;
+    bottom: -140px;
+    left: -100px;
+    background: radial-gradient(circle, var(--accent) 0%, rgba(51,194,201,0) 72%);
+    opacity: 0.35;
+    animation-delay: -5s;
+    animation-direction: reverse;
+  }
+  .glow.g3 {
+    width: 220px;
+    height: 220px;
+    top: 38%;
+    left: 58%;
+    background: radial-gradient(circle, rgba(255,255,255,0.16), rgba(255,255,255,0) 70%);
+    animation-delay: -8s;
+  }
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-20px, 24px) scale(1.08); }
+  }
+  .dot-grid {
     position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.05);
-    bottom: -100px;
-    left: -80px;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.14) 1.4px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(circle at 25% 35%, #000 0%, transparent 65%);
+            mask-image: radial-gradient(circle at 25% 35%, #000 0%, transparent 65%);
+    pointer-events: none;
   }
+
   .brand-logo-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 56px;
+    gap: 10px;
+    margin-bottom: 40px;
     position: relative;
     z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 0.7s ease 0.05s forwards;
   }
   .brand-logo-row img {
-    height: 26px;
+    height: 30px;
+    width: 30px;
     background: #fff;
-    padding: 5px 8px;
-    border-radius: 6px;
+    padding: 6px;
+    border-radius: 9px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
   }
+  .brand-wordmark {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.01em;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 0.7s ease 0.12s forwards;
+  }
+
   .brand-panel h1 {
     font-size: 40px;
     font-weight: 700;
@@ -82,20 +140,24 @@
     position: relative;
     z-index: 1;
     line-height: 1.15;
+    opacity: 0;
+    animation: fadeInUp 0.7s ease 0.2s forwards;
   }
   .brand-panel .tagline {
     font-size: 15.5px;
     line-height: 1.7;
     color: rgba(255,255,255,0.85);
     max-width: 420px;
-    margin-bottom: 44px;
+    margin-bottom: 40px;
     position: relative;
     z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 0.7s ease 0.32s forwards;
   }
   .feature-list {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
     position: relative;
     z-index: 1;
   }
@@ -103,17 +165,41 @@
     display: flex;
     align-items: flex-start;
     gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .feature-item:hover {
+    transform: translateX(4px);
+    background: rgba(255,255,255,0.13);
+    border-color: rgba(255,255,255,0.28);
+  }
+  .feature-item:nth-child(1) { animation-delay: 0.44s; }
+  .feature-item:nth-child(2) { animation-delay: 0.56s; }
+  .feature-item:nth-child(3) { animation-delay: 0.68s; }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   .feature-icon {
     width: 38px;
     height: 38px;
     flex-shrink: 0;
     border-radius: 10px;
-    background: rgba(255,255,255,0.14);
+    background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+  .feature-item:hover .feature-icon {
+    transform: scale(1.08) rotate(-4deg);
   }
   .feature-text-title {
     font-size: 14px;
@@ -124,6 +210,51 @@
     font-size: 12.5px;
     color: rgba(255,255,255,0.75);
     line-height: 1.5;
+  }
+
+  /* ---- Floating mock alert card ---- */
+  .mock-card {
+    position: absolute;
+    top: 64px;
+    right: 56px;
+    width: 208px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+    color: var(--ink);
+    transform: rotate(4deg);
+    z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.5s forwards, cardDrift 7s ease-in-out 1.3s infinite;
+  }
+  @keyframes cardDrift {
+    0%, 100% { transform: rotate(4deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-8px); }
+  }
+  .mock-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #b45309;
+    background: #fffbeb;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .mock-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .mock-card-sub {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
   }
 
   /* ---- Right login panel ---- */
@@ -138,6 +269,8 @@
   .login-box {
     width: 100%;
     max-width: 340px;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease 0.2s forwards;
   }
   .login-box h2 {
     font-size: 24px;
@@ -198,8 +331,25 @@
     .feature-list {
       display: none;
     }
+    .mock-card {
+      display: none;
+    }
     .login-panel {
       padding: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow,
+    .brand-logo-row,
+    .kicker,
+    .brand-panel h1,
+    .brand-panel .tagline,
+    .feature-item,
+    .mock-card,
+    .login-box {
+      animation: none !important;
+      opacity: 1 !important;
     }
   }
 </style>
@@ -208,9 +358,22 @@
 
   <div class="page">
     <div class="brand-panel">
-      <div class="brand-logo-row">
-        <img src="https://www.straive.com/wp-content/uploads/2024/04/straive-logo.png" alt="Straive logo">
+      <div class="dot-grid"></div>
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+      <div class="glow g3"></div>
+
+      <div class="mock-card">
+        <div class="mock-card-badge">⚠ 2 days left</div>
+        <div class="mock-card-title">NimbusCloud renewal</div>
+        <div class="mock-card-sub">Auto-renews at +4% unless notice is sent.</div>
       </div>
+
+      <div class="brand-logo-row">
+        <img src="https://raw.githubusercontent.com/gramener/assets/main/straive-favicon.svg" alt="Straive">
+        <span class="brand-wordmark">Straive</span>
+      </div>
+      <div class="kicker">✨ AI Contract Intelligence</div>
       <h1>Contracts hide risk.<br>ContractIQ finds it.</h1>
       <div class="tagline">
         Upload any vendor agreement and let ContractIQ extract payment terms, termination

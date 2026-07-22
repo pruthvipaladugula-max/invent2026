@@ -1,0 +1,57 @@
+{
+  "contractId": "acme-nimbus-migration",
+  "title": "New Engagement Resourcing",
+  "documentName": "Statement_of_Work_NimbusMigration.pdf",
+  "pdfPath": "assets/contracts/acme_nimbus_migration_sow.pdf",
+  "clientOrProject": "NimbusCloud Migration Engagement",
+  "contractType": "Statement of Work",
+  "reference": "NCT-SOW-2026-0058",
+  "extractionNote": "Extracted by ContractIQ from a 3-page SOW in 2.8s — 3 roles, 4 milestones identified.",
+
+  "paymentTerms": {
+    "cycle": "Net 30, milestone-based",
+    "amount": "USD 96,000 fixed fee across 4 milestones",
+    "lateFeePenalty": "1% per week on unpaid milestone invoices",
+    "notes": "Covers migration of Acme's remaining on-prem workloads onto the NimbusCloud platform."
+  },
+
+  "terminationMilestone": {
+    "noticePeriodDays": 21,
+    "notes": "Either party may terminate for convenience with 21 days notice; work completed to date remains payable."
+  },
+
+  "penaltyClauses": [
+    {
+      "label": "Schedule slip fee",
+      "detail": "2% of remaining fee per week of delay caused by Contractor.",
+      "severity": "low"
+    },
+    {
+      "label": "Rollback cost pass-through",
+      "detail": "If a migrated workload must be rolled back due to Contractor error, Contractor bears rollback costs.",
+      "severity": "medium"
+    }
+  ],
+
+  "timeline": {
+    "kickoffOffsetDays": 12,
+    "endOffsetDays": 140,
+    "milestones": [
+      { "id": "m1", "name": "Workload Assessment", "offsetDays": 26, "description": "Remaining on-prem workloads inventoried and migration plan finalized." },
+      { "id": "m2", "name": "Non-Prod Migration", "offsetDays": 58, "description": "Staging and QA environments migrated and validated." },
+      { "id": "m3", "name": "Prod Migration Wave 1", "offsetDays": 98, "description": "First half of production workloads cut over." },
+      { "id": "m4", "name": "Prod Migration Wave 2 & Handover", "offsetDays": 140, "description": "Remaining production workloads cut over and documentation handed over." }
+    ]
+  },
+
+  "resourceRequirements": [
+    { "role": "Backend Developer", "count": 1, "allocationPercent": 60, "skillsNeeded": ["Cloud Migration", "API Design"] },
+    { "role": "QA Engineer", "count": 1, "allocationPercent": 40, "skillsNeeded": ["Automation Testing"] },
+    { "role": "Project Manager", "count": 1, "allocationPercent": 20, "skillsNeeded": ["Stakeholder Management"] }
+  ],
+
+  "reminders": [
+    { "id": "acme-nimbus-migration-rem-m1", "milestoneId": "m1", "daysBefore": 2, "channel": "email", "recipient": "pmo@acmeretail.com" },
+    { "id": "acme-nimbus-migration-rem-m2", "milestoneId": "m2", "daysBefore": 2, "channel": "email", "recipient": "pmo@acmeretail.com" }
+  ]
+}

@@ -24,22 +24,25 @@
     </div>
   </header>
 
-  <!-- Dashboard view: all projects -->
+  <!-- Level 1: Dashboard view — all clients -->
   <div id="dashboardView">
     <div class="greeting">Hello, <span id="userName">User</span> 👋</div>
-
-    <div class="cards-row" id="cardsRow"></div>
+    <div class="cards-row" id="clientsRow"></div>
   </div>
 
-  <!-- Project focus view: sidebar + content -->
+  <!-- Level 2: Project view — all projects & contracts under a client (sidebar + top tabs + content) -->
   <div id="projectView" class="project-view">
     <div class="project-layout">
       <div class="project-sidebar">
-        <button class="sidebar-back" id="backToDashboard">&larr; All projects</button>
+        <button class="sidebar-back" id="backToDashboard">&larr; All clients</button>
         <div class="sidebar-divider"></div>
+        <div class="sidebar-client-name" id="sidebarClientName">Client</div>
         <div id="sidebarList"></div>
       </div>
-      <div class="project-content" id="projectContent"></div>
+      <div class="project-content">
+        <div class="contract-tabs" id="contractTabs"></div>
+        <div id="contractDetail"></div>
+      </div>
     </div>
   </div>
 

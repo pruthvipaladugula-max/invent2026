@@ -1,0 +1,201 @@
+{
+  "contractId": "acme-nimbus",
+  "title": "Vendor Risk Monitor",
+  "vendor": "NimbusCloud Technologies Pvt Ltd",
+  "latestVersion": "v2",
+
+  "versions": [
+    {
+      "version": "v2",
+      "label": "Amended Agreement",
+      "statusLabel": "Current",
+      "documentName": "Vendor_Services_Agreement_NimbusCloud_v2_Amended.pdf",
+      "pdfPath": "assets/contracts/acme_nimbus_vendor_agreement.pdf",
+      "contractType": "Vendor Services Agreement (Amendment 1)",
+      "reference": "NCT-VSA-2026-0142",
+      "effectiveDateOffsetDays": -30,
+      "extractionNote": "Extracted by ContractIQ from a 6-page PDF in 4.2s — 12 clauses parsed, 3 risk terms flagged.",
+      "changeSummary": [
+        "Payment cycle extended from Net 30 to Net 45",
+        "Late payment penalty reduced from 2%/month to 1.5%/month",
+        "Data retention window extended from 60 to 90 days after termination",
+        "Early termination penalty reduced from 50% to 40% of remaining contract value"
+      ],
+
+      "paymentTerms": {
+        "cycle": "Net 45",
+        "amount": "USD 48,000 / quarter",
+        "lateFeePenalty": "1.5% per month, compounding, on any overdue balance",
+        "notes": "Invoiced in advance each quarter."
+      },
+
+      "terminationMilestone": {
+        "noticePeriodDays": 60,
+        "terminationOffsetDays": 13,
+        "autoRenewal": true,
+        "autoRenewalTermMonths": 12,
+        "autoRenewalUplift": "4% rate increase on renewal",
+        "notes": "Notice of non-renewal must be given at least 60 days before term end, or the contract silently renews for another 12 months at a higher rate."
+      },
+
+      "penaltyClauses": [
+        {
+          "label": "Early termination penalty",
+          "detail": "40% of remaining contract value, due within 15 days of termination notice.",
+          "severity": "high"
+        },
+        {
+          "label": "Late payment penalty",
+          "detail": "1.5% per month compounding on any overdue balance.",
+          "severity": "medium"
+        },
+        {
+          "label": "Data retention window",
+          "detail": "Client data permanently deleted 90 days after termination unless retention is requested in writing.",
+          "severity": "low"
+        }
+      ],
+
+      "riskFlags": [
+        {
+          "term": "Auto-renewal clause",
+          "severity": "high",
+          "excerpt": "UNLESS EITHER PARTY PROVIDES WRITTEN NOTICE OF NON-RENEWAL AT LEAST SIXTY (60) DAYS PRIOR TO THE END OF THE THEN-CURRENT TERM, THIS AGREEMENT SHALL AUTOMATICALLY RENEW...",
+          "explanation": "Silent 12-month auto-renewal with a 4% rate uplift if the 60-day notice window is missed."
+        },
+        {
+          "term": "Capped liability, uncapped indemnity",
+          "severity": "high",
+          "excerpt": "Vendor's aggregate liability... shall in no event exceed the fees paid by Client in the preceding one (1) month...",
+          "explanation": "Vendor's liability is capped at 1 month of fees, but Client must indemnify Vendor for third-party claims 'regardless of fault' — a one-sided risk allocation."
+        },
+        {
+          "term": "Steep early-termination exit fee",
+          "severity": "medium",
+          "excerpt": "Client shall pay an early termination fee equal to 40% of the remaining contract value...",
+          "explanation": "Exiting early costs nearly half the remaining contract value, discouraging renegotiation even if service quality drops."
+        }
+      ],
+
+      "calendarEvents": [
+        {
+          "id": "acme-nimbus-v2-renewal-notice",
+          "title": "Non-renewal notice deadline — NimbusCloud Vendor Agreement",
+          "type": "renewal_notice_deadline",
+          "offsetDays": -47,
+          "detail": "Last day to send non-renewal notice was 60 days before the term end (already passed — flagged as missed window in this demo)."
+        },
+        {
+          "id": "acme-nimbus-v2-termination",
+          "title": "Contract term end / auto-renewal trigger — NimbusCloud",
+          "type": "termination",
+          "offsetDays": 13,
+          "detail": "Current 12-month term ends. Without prior notice, this auto-renews for another 12 months at +4%."
+        }
+      ],
+
+      "reminders": [
+        { "id": "acme-nimbus-v2-rem-7", "daysBefore": 7, "channel": "email", "recipient": "contracts-team@straive.com" },
+        { "id": "acme-nimbus-v2-rem-2", "daysBefore": 2, "channel": "email", "recipient": "contracts-team@straive.com" },
+        { "id": "acme-nimbus-v2-rem-1", "daysBefore": 1, "channel": "email", "recipient": "contracts-team@straive.com" }
+      ]
+    },
+
+    {
+      "version": "v1",
+      "label": "Original Agreement",
+      "statusLabel": "Superseded",
+      "supersededOffsetDays": -30,
+      "documentName": "Vendor_Services_Agreement_NimbusCloud_v1_Original.pdf",
+      "pdfPath": "assets/contracts/acme_nimbus_vendor_agreement_v1.pdf",
+      "contractType": "Vendor Services Agreement (Original)",
+      "reference": "NCT-VSA-2025-0091",
+      "effectiveDateOffsetDays": -395,
+      "extractionNote": "Extracted by ContractIQ from a 5-page PDF in 3.6s — 10 clauses parsed, 4 risk terms flagged.",
+
+      "paymentTerms": {
+        "cycle": "Net 30",
+        "amount": "USD 42,000 / quarter",
+        "lateFeePenalty": "2% per month, compounding, on any overdue balance",
+        "notes": "Invoiced in advance each quarter."
+      },
+
+      "terminationMilestone": {
+        "noticePeriodDays": 30,
+        "terminationOffsetDays": -30,
+        "autoRenewal": true,
+        "autoRenewalTermMonths": 12,
+        "autoRenewalUplift": "6% rate increase on renewal",
+        "notes": "Notice of non-renewal had to be given at least 30 days before term end. This term already renewed and the agreement was subsequently amended (see v2)."
+      },
+
+      "penaltyClauses": [
+        {
+          "label": "Early termination penalty",
+          "detail": "50% of remaining contract value, due within 15 days of termination notice.",
+          "severity": "high"
+        },
+        {
+          "label": "Late payment penalty",
+          "detail": "2% per month compounding on any overdue balance.",
+          "severity": "high"
+        },
+        {
+          "label": "Data retention window",
+          "detail": "Client data permanently deleted 60 days after termination unless retention is requested in writing.",
+          "severity": "medium"
+        }
+      ],
+
+      "riskFlags": [
+        {
+          "term": "Auto-renewal clause",
+          "severity": "high",
+          "excerpt": "UNLESS EITHER PARTY PROVIDES WRITTEN NOTICE OF NON-RENEWAL AT LEAST THIRTY (30) DAYS PRIOR TO THE END OF THE THEN-CURRENT TERM, THIS AGREEMENT SHALL AUTOMATICALLY RENEW...",
+          "explanation": "Silent 12-month auto-renewal with only a 30-day notice window and a 6% rate uplift — a narrower and costlier window than the amended version."
+        },
+        {
+          "term": "Uncapped liability, uncapped indemnity",
+          "severity": "high",
+          "excerpt": "Vendor's aggregate liability... shall in no event exceed the fees paid by Client in the preceding three (3) months...",
+          "explanation": "Vendor's liability cap was wider (3 months of fees) while Client indemnity remained uncapped and fault-independent."
+        },
+        {
+          "term": "Very steep early-termination exit fee",
+          "severity": "high",
+          "excerpt": "Client shall pay an early termination fee equal to 50% of the remaining contract value...",
+          "explanation": "Exiting early cost half the remaining contract value — reduced to 40% in the v2 amendment."
+        },
+        {
+          "term": "Short data retention window",
+          "severity": "medium",
+          "excerpt": "Client data permanently deleted 60 days after termination unless retention is requested in writing.",
+          "explanation": "Only a 60-day window to request data retrieval post-termination — extended to 90 days in the v2 amendment."
+        }
+      ],
+
+      "calendarEvents": [
+        {
+          "id": "acme-nimbus-v1-renewal-notice",
+          "title": "Non-renewal notice deadline — NimbusCloud Vendor Agreement (Original)",
+          "type": "renewal_notice_deadline",
+          "offsetDays": -60,
+          "detail": "30-day notice window before the original term end — this window passed and the agreement auto-renewed, then was amended into v2."
+        },
+        {
+          "id": "acme-nimbus-v1-termination",
+          "title": "Original term end / auto-renewal trigger — NimbusCloud",
+          "type": "termination",
+          "offsetDays": -30,
+          "detail": "Original 12-month term ended and auto-renewed at +6%; the parties then signed the v2 amendment shown as the current version."
+        }
+      ],
+
+      "reminders": [
+        { "id": "acme-nimbus-v1-rem-7", "daysBefore": 7, "channel": "email", "recipient": "contracts-team@straive.com" },
+        { "id": "acme-nimbus-v1-rem-2", "daysBefore": 2, "channel": "email", "recipient": "contracts-team@straive.com" },
+        { "id": "acme-nimbus-v1-rem-1", "daysBefore": 1, "channel": "email", "recipient": "contracts-team@straive.com" }
+      ]
+    }
+  ]
+}

@@ -311,14 +311,263 @@ PROJECT3 = [
     ("p", "[DRAFT - NOT YET SIGNED BY EITHER PARTY]"),
 ]
 
+NORTHWIND_STEELFORGE = [
+    ("h1", "PARTS SUPPLY AGREEMENT"),
+    ("p", "Between SteelForge Parts Supply Co. (\"Vendor\") and Northwind Manufacturing (\"Client\"). "
+          "Effective Date: 14 February 2026. Agreement Reference: NW-SFA-2026-0012."),
+    ("h2", "1. Scope of Supply"),
+    ("p", "Vendor shall supply precision-machined steel components per the standing purchase order "
+          "schedule set out in Schedule A, for use in Client's Line 3 production process."),
+    ("h2", "2. Payment Terms"),
+    ("p", "Client shall pay Vendor USD 65,000 per month against a standing purchase order, due Net 30 "
+          "from invoice date. Overdue balances accrue a late payment penalty of 1% per week, compounding, "
+          "until paid in full."),
+    ("h2", "3. Term and Termination"),
+    ("p", "This Agreement shall commence on the Effective Date and continue for an initial term of "
+          "twelve (12) months. UNLESS EITHER PARTY PROVIDES WRITTEN NOTICE OF NON-RENEWAL AT LEAST "
+          "FORTY-FIVE (45) DAYS PRIOR TO THE END OF THE THEN-CURRENT TERM, THIS AGREEMENT SHALL "
+          "AUTOMATICALLY RENEW FOR SUCCESSIVE TWELVE (12) MONTH TERMS at then-current rates plus a 3% "
+          "uplift."),
+    ("h2", "4. Exclusivity"),
+    ("p", "Client shall not procure substantially similar parts from any alternate supplier during the "
+          "Term without payment of a buy-out fee equal to 10% of the annual contract value."),
+    ("h2", "5. Delivery"),
+    ("p", "Vendor shall use commercially reasonable efforts to meet delivery schedules; delays shall not "
+          "constitute a breach of this Agreement. If Client's quarterly order volume falls below 80% of "
+          "the committed minimum, Client shall pay the shortfall at full unit price."),
+    ("h2", "6. Early Termination Penalty"),
+    ("p", "Should Client terminate this Agreement for convenience prior to the end of the then-current "
+          "term, Client shall pay an early termination fee equal to 25% of the remaining contract value, "
+          "due within thirty (30) days of the termination notice."),
+    ("h2", "7. Governing Law"),
+    ("p", "This Agreement shall be governed by the laws of the State of Ohio, without regard to its "
+          "conflict of laws principles."),
+    ("p", ""),
+    ("p", "IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date."),
+]
+
+NORTHWIND_AUTOMATION = [
+    ("h1", "STATEMENT OF WORK"),
+    ("p", "Project: Plant Automation Rollout - Line 3 Robotics Integration. Between Northwind "
+          "Manufacturing (\"Client\") and Vantage Automation Partners (\"Contractor\"). SOW Reference: "
+          "NW-SOW-2026-0044."),
+    ("h2", "1. Project Overview"),
+    ("p", "Contractor shall assess, design, procure, and install a robotic automation cell on Client's "
+          "Line 3, including integration with the existing PLC network and operator training."),
+    ("h2", "2. Staffing Plan"),
+    ("p", "Contractor shall provide the following roles for the duration of the engagement: two (2) "
+          "Automation Engineers (PLC programming, robotics integration), one (1) Controls Engineer "
+          "(industrial controls, safety systems), and one (1) Project Manager at partial allocation."),
+    ("h2", "3. Timeline and Milestones"),
+    ("p", "Kickoff: within 8 days of signing. Milestone 1 - Line Assessment & Design: day 22. Milestone 2 "
+          "- Robotic Cell Procurement: day 45. Milestone 3 - Install & Integration: day 95. Milestone 4 - "
+          "Go-Live & Handover: day 132."),
+    ("h2", "4. Payment Terms"),
+    ("p", "Client shall pay Contractor a fixed fee of USD 210,000 across four milestone-based invoices, "
+          "payable Net 30. The final 20% of fees is withheld until Go-Live sign-off."),
+    ("h2", "5. Equipment Procurement"),
+    ("p", "Robotics hardware ordered on Client's behalf under this SOW is non-cancellable once placed, "
+          "regardless of subsequent changes to project scope or schedule."),
+    ("h2", "6. Termination"),
+    ("p", "Either party may terminate this SOW for convenience with twenty-one (21) days written notice. "
+          "Committed equipment orders remain payable notwithstanding termination."),
+    ("p", ""),
+    ("p", "IN WITNESS WHEREOF, the parties have executed this Statement of Work as of the date first "
+          "written above."),
+]
+
+BRIGHTWAVE_MEDSUPPLY = [
+    ("h1", "MEDICAL SUPPLY DISTRIBUTION AGREEMENT"),
+    ("p", "Between MedSupply Distribution Inc. (\"Vendor\") and BrightWave Health (\"Client\"). "
+          "Effective Date: 3 November 2025. Agreement Reference: BWH-MDA-2026-0027."),
+    ("h2", "1. Scope of Supply"),
+    ("p", "Vendor shall supply medical consumables and formulary items to Client's facilities per the "
+          "ordering schedule in Schedule A, subject to Vendor's standard lead times."),
+    ("h2", "2. Payment Terms"),
+    ("p", "Client shall pay Vendor USD 120,000 per quarter, invoiced in advance, due Net 60 from invoice "
+          "date. Overdue balances accrue a late payment penalty of 1.25% per month, compounding, until "
+          "paid in full. Pricing is subject to annual formulary review."),
+    ("h2", "3. Term and Termination"),
+    ("p", "This Agreement shall commence on the Effective Date and continue for an initial term of "
+          "twenty-four (24) months. UNLESS CLIENT PROVIDES WRITTEN NOTICE OF NON-RENEWAL AT LEAST NINETY "
+          "(90) DAYS PRIOR TO THE END OF THE THEN-CURRENT TERM, THIS AGREEMENT SHALL AUTOMATICALLY RENEW "
+          "FOR AN ADDITIONAL TWENTY-FOUR (24) MONTHS at then-current rates plus a 5% uplift."),
+    ("h2", "4. Delivery and Recalls"),
+    ("p", "Vendor shall use commercially reasonable efforts to fulfill orders within the standard lead "
+          "time; delays shall not constitute a breach of this Agreement. Client bears logistics cost of "
+          "any product recall communicated by Vendor, regardless of cause."),
+    ("h2", "5. Early Termination Penalty"),
+    ("p", "Should Client terminate this Agreement for convenience prior to the end of the then-current "
+          "term, Client shall pay an early termination fee equal to 35% of the remaining contract value, "
+          "due within fifteen (15) days of the termination notice."),
+    ("h2", "6. Governing Law"),
+    ("p", "This Agreement shall be governed by the laws of the State of Illinois, without regard to its "
+          "conflict of laws principles."),
+    ("p", ""),
+    ("p", "IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date."),
+]
+
+BRIGHTWAVE_PORTAL = [
+    ("h1", "STATEMENT OF WORK"),
+    ("p", "Project: Patient Portal Modernization. Between BrightWave Health (\"Client\") and Meridian "
+          "Digital Health (\"Contractor\"). SOW Reference: BWH-SOW-2026-0019."),
+    ("h2", "1. Project Overview"),
+    ("p", "Contractor shall design, build, and deliver a modernized patient-facing self-service portal, "
+          "including appointment scheduling, secure messaging, and billing integration."),
+    ("h2", "2. Staffing Plan"),
+    ("p", "Contractor shall provide one (1) Backend Developer, one (1) Frontend Developer at 80% "
+          "allocation, one (1) QA Engineer at 50% allocation, and a Project Manager at partial "
+          "allocation."),
+    ("h2", "3. Timeline and Milestones"),
+    ("p", "Kickoff: within 15 days of signing. Milestone 1 - Requirements & HIPAA Compliance Review: day "
+          "30. Milestone 2 - Backend API Complete: day 68. Milestone 3 - Frontend Integration Complete: "
+          "day 102. Milestone 4 - UAT Sign-off: day 128. Final Delivery: day 150."),
+    ("h2", "4. Payment Terms"),
+    ("p", "Client shall pay Contractor a fixed monthly retainer of USD 38,000, invoiced monthly in "
+          "arrears, payable Net 30. Milestone-based bonus payments of USD 6,000 apply upon on-time "
+          "completion of Milestones 2 and 3."),
+    ("h2", "5. Data Protection"),
+    ("p", "Any Contractor-caused exposure of Protected Health Information (PHI) triggers full liability "
+          "on the part of Contractor, with no cap on damages."),
+    ("h2", "6. Termination"),
+    ("p", "Either party may terminate this SOW for cause with thirty (30) days written notice. Client "
+          "shall be liable for all fees accrued through the termination effective date plus a wind-down "
+          "fee equal to three (3) weeks of retainer."),
+    ("p", ""),
+    ("p", "IN WITNESS WHEREOF, the parties have executed this Statement of Work as of the date first "
+          "written above."),
+]
+
+BRIGHTWAVE_DPA = [
+    ("h1", "DATA PROCESSING AGREEMENT (DRAFT - v2, PENDING SIGNATURE)"),
+    ("p", "Between BrightWave Health (\"Client\") and Third-Party Analytics Solutions LLC (\"Processor\"). "
+          "Draft Reference: BWH-DPA-2026-DRAFT-v2. STATUS: Not yet executed - under legal review. This "
+          "DPA governs data handling under the parties' Master Services Agreement."),
+    ("h2", "1. Scope of Processing"),
+    ("p", "Processor shall process Personal Data solely to provide analytics services described in the "
+          "parent Master Services Agreement, and solely on Client's documented instructions."),
+    ("h2", "2. Security Measures"),
+    ("p", "Processor shall implement reasonable security measures appropriate to the nature of the "
+          "Personal Data processed."),
+    ("h2", "3. Breach Notification"),
+    ("p", "Processor shall notify Client of any Personal Data Breach within ten (10) business days of "
+          "becoming aware of such breach."),
+    ("h2", "4. Sub-processors and International Transfers"),
+    ("p", "Processor may engage sub-processors and transfer Personal Data internationally without prior "
+          "written approval from Client."),
+    ("h2", "5. Term and Termination"),
+    ("p", "This DPA terminates automatically upon termination of the parent Master Services Agreement. "
+          "Processor shall delete or return Personal Data within a sixty (60) day transition period "
+          "following termination."),
+    ("h2", "6. Audit Rights"),
+    ("p", "This Agreement does not include a clause granting Client the right to audit Processor's data "
+          "handling practices."),
+    ("p", ""),
+    ("p", "[DRAFT - NOT YET SIGNED BY EITHER PARTY]"),
+]
+
+
+ACME_NIMBUS_MIGRATION = [
+    ("h1", "STATEMENT OF WORK"),
+    ("p", "Project: NimbusCloud Migration Engagement. Between Acme Retail Holdings (\"Client\") and "
+          "NimbusCloud Technologies Pvt Ltd (\"Contractor\"). SOW Reference: NCT-SOW-2026-0058."),
+    ("h2", "1. Project Overview"),
+    ("p", "Contractor shall assess, plan, and execute migration of Client's remaining on-premises "
+          "workloads onto the NimbusCloud platform, in two production migration waves."),
+    ("h2", "2. Staffing Plan"),
+    ("p", "Contractor shall provide one (1) Backend Developer at 60% allocation, one (1) QA Engineer at "
+          "40% allocation, and a Project Manager at partial allocation for the duration of the "
+          "engagement."),
+    ("h2", "3. Timeline and Milestones"),
+    ("p", "Kickoff: within 12 days of signing. Milestone 1 - Workload Assessment: day 26. Milestone 2 - "
+          "Non-Prod Migration: day 58. Milestone 3 - Prod Migration Wave 1: day 98. Milestone 4 - Prod "
+          "Migration Wave 2 & Handover: day 140."),
+    ("h2", "4. Payment Terms"),
+    ("p", "Client shall pay Contractor a fixed fee of USD 96,000 across four milestone-based invoices, "
+          "payable Net 30."),
+    ("h2", "5. Rollback Responsibility"),
+    ("p", "If a migrated workload must be rolled back to its prior environment due to Contractor error, "
+          "Contractor shall bear the cost of the rollback."),
+    ("h2", "6. Termination"),
+    ("p", "Either party may terminate this SOW for convenience with twenty-one (21) days written notice. "
+          "Work completed through the termination date remains payable."),
+    ("p", ""),
+    ("p", "IN WITNESS WHEREOF, the parties have executed this Statement of Work as of the date first "
+          "written above."),
+]
+
+ACME_NIMBUS_ADDENDUM = [
+    ("h1", "DATA RESIDENCY ADDENDUM (DRAFT - v1, PENDING SIGNATURE)"),
+    ("p", "Addendum to the Vendor Services Agreement (Reference NCT-VSA-2026-0142) between Acme Retail "
+          "Holdings (\"Client\") and NimbusCloud Technologies Pvt Ltd (\"Vendor\"). Draft Reference: "
+          "NCT-ADD-2026-DRAFT-v1. STATUS: Not yet executed - under legal review."),
+    ("h2", "1. Purpose"),
+    ("p", "This Addendum modifies the parent Vendor Services Agreement solely with respect to data "
+          "residency and storage-location terms."),
+    ("h2", "2. Data Storage Location"),
+    ("p", "Vendor shall store Client data primarily within the approved region, with disaster-recovery "
+          "replication as Vendor deems appropriate."),
+    ("h2", "3. Remediation"),
+    ("p", "If Vendor stores Client data outside the approved region, Client may require remediation at "
+          "Vendor's cost within thirty (30) days of written notice."),
+    ("h2", "4. Term"),
+    ("p", "This Addendum terminates automatically upon termination of the parent Vendor Services "
+          "Agreement and otherwise follows the notice provisions of that Agreement."),
+    ("p", ""),
+    ("p", "[DRAFT - NOT YET SIGNED BY EITHER PARTY]"),
+]
+
+ACME_NIMBUS_NDA = [
+    ("h1", "MUTUAL NON-DISCLOSURE AGREEMENT"),
+    ("p", "Between Acme Retail Holdings and NimbusCloud Technologies Pvt Ltd (together, the "
+          "\"Parties\"). Effective Date: 3 December 2025. Agreement Reference: NCT-NDA-2025-0091."),
+    ("h2", "1. Confidential Information"),
+    ("p", "\"Confidential Information\" means any and all information disclosed by either party, in any "
+          "form, whether or not marked as confidential."),
+    ("h2", "2. Exclusions"),
+    ("p", "Confidential Information does not include information that: (a) is or becomes public through "
+          "no fault of the receiving party; (b) was independently developed without reference to the "
+          "disclosed information; or (c) is required to be disclosed by law or court order, provided "
+          "notice is given to the disclosing party."),
+    ("h2", "3. Term"),
+    ("p", "This Agreement's confidentiality obligations remain in effect for three (3) years from the "
+          "date of disclosure. Obligations with respect to trade secrets shall survive termination of "
+          "this Agreement indefinitely."),
+    ("h2", "4. Remedies"),
+    ("p", "The disclosing party may seek injunctive relief without posting bond, in addition to other "
+          "remedies available at law or equity. Breach of confidentiality shall trigger liquidated "
+          "damages of USD 25,000 per incident."),
+    ("h2", "5. Governing Law"),
+    ("p", "This Agreement shall be governed by the laws of the State of Delaware, without regard to its "
+          "conflict of laws principles."),
+    ("p", ""),
+    ("p", "IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date."),
+]
+
 
 if __name__ == "__main__":
     base = os.path.join(os.path.dirname(__file__), "..", "assets", "contracts")
-    make_pdf(PROJECT1_V1, os.path.join(base, "project1_vendor_agreement_v1.pdf"),
+    make_pdf(PROJECT1_V1, os.path.join(base, "acme_nimbus_vendor_agreement_v1.pdf"),
               "Vendor Services Agreement (Original) - NimbusCloud")
-    make_pdf(PROJECT1_V2, os.path.join(base, "project1_vendor_agreement.pdf"),
+    make_pdf(PROJECT1_V2, os.path.join(base, "acme_nimbus_vendor_agreement.pdf"),
               "Vendor Services Agreement Amendment 1 - NimbusCloud")
-    make_pdf(PROJECT2, os.path.join(base, "project2_statement_of_work.pdf"),
+    make_pdf(PROJECT2, os.path.join(base, "acme_phoenix_statement_of_work.pdf"),
               "Statement of Work - Project Phoenix")
-    make_pdf(PROJECT3, os.path.join(base, "project3_draft_msa.pdf"),
+    make_pdf(PROJECT3, os.path.join(base, "acme_quantum_draft_msa.pdf"),
               "Draft MSA - Quantum Retail Solutions")
+    make_pdf(NORTHWIND_STEELFORGE, os.path.join(base, "northwind_steelforge_supply_agreement.pdf"),
+              "Parts Supply Agreement - SteelForge")
+    make_pdf(NORTHWIND_AUTOMATION, os.path.join(base, "northwind_automation_sow.pdf"),
+              "Statement of Work - Line 3 Automation")
+    make_pdf(BRIGHTWAVE_MEDSUPPLY, os.path.join(base, "brightwave_medsupply_distribution_agreement.pdf"),
+              "Medical Supply Distribution Agreement - MedSupply")
+    make_pdf(BRIGHTWAVE_PORTAL, os.path.join(base, "brightwave_portal_sow.pdf"),
+              "Statement of Work - Patient Portal")
+    make_pdf(BRIGHTWAVE_DPA, os.path.join(base, "brightwave_dpa_draft.pdf"),
+              "Draft DPA - Third-Party Analytics")
+    make_pdf(ACME_NIMBUS_MIGRATION, os.path.join(base, "acme_nimbus_migration_sow.pdf"),
+              "Statement of Work - NimbusCloud Migration")
+    make_pdf(ACME_NIMBUS_ADDENDUM, os.path.join(base, "acme_nimbus_addendum.pdf"),
+              "Draft Data Residency Addendum - NimbusCloud")
+    make_pdf(ACME_NIMBUS_NDA, os.path.join(base, "acme_nimbus_nda.pdf"),
+              "Mutual NDA - NimbusCloud")

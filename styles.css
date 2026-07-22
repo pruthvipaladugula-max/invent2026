@@ -168,6 +168,140 @@ header {
   color: var(--muted);
   line-height: 1.4;
 }
+.card-title {
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.card-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+
+.add-card {
+  background: transparent;
+  box-shadow: none;
+  border: 2px dashed #cfd9e6;
+  color: var(--muted);
+}
+.add-card:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+  background: var(--brand-light);
+  box-shadow: none;
+}
+.add-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px dashed currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.client-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.card .client-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+.sidebar-client-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 6px 12px 16px;
+}
+
+.sidebar-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 14px 12px 6px;
+}
+.sidebar-group-label:first-child {
+  padding-top: 4px;
+}
+
+.sidebar-item.nested {
+  margin-left: 4px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.add-project-item {
+  color: var(--muted);
+  border: 1px dashed #cfd9e6;
+  margin-top: 14px;
+}
+.add-project-item:hover {
+  color: var(--brand-dark);
+  border-color: var(--brand);
+}
+.add-project-item .card-icon {
+  background: transparent;
+  border: 1px dashed currentColor;
+  color: inherit;
+  font-size: 18px;
+}
+
+.contract-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e5e9ef;
+  padding-bottom: 14px;
+}
+.contract-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid #dfe5ec;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.contract-tab:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+.contract-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
 
 /* ---- Project focus view ---- */
 .project-view {

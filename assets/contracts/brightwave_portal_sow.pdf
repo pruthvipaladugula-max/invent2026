@@ -1,0 +1,118 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2596 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 60 715.2 Tm
+(STATEMENT OF WORK) Tj
+/F1 10.5 Tf
+1 0 0 1 60 690.4 Tm
+(Project: Patient Portal Modernization. Between BrightWave Health \("Client"\) and Meridian) Tj
+/F1 10.5 Tf
+1 0 0 1 60 674.9 Tm
+(Digital Health \("Contractor"\). SOW Reference: BWH-SOW-2026-0019.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 650.1 Tm
+(1. Project Overview) Tj
+/F1 10.5 Tf
+1 0 0 1 60 634.6 Tm
+(Contractor shall design, build, and deliver a modernized patient-facing self-service portal,) Tj
+/F1 10.5 Tf
+1 0 0 1 60 619.1 Tm
+(including appointment scheduling, secure messaging, and billing integration.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 594.3 Tm
+(2. Staffing Plan) Tj
+/F1 10.5 Tf
+1 0 0 1 60 578.8 Tm
+(Contractor shall provide one \(1\) Backend Developer, one \(1\) Frontend Developer at 80%) Tj
+/F1 10.5 Tf
+1 0 0 1 60 563.3 Tm
+(allocation, one \(1\) QA Engineer at 50% allocation, and a Project Manager at partial) Tj
+/F1 10.5 Tf
+1 0 0 1 60 547.8 Tm
+(allocation.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 523 Tm
+(3. Timeline and Milestones) Tj
+/F1 10.5 Tf
+1 0 0 1 60 507.5 Tm
+(Kickoff: within 15 days of signing. Milestone 1 - Requirements & HIPAA Compliance Review:) Tj
+/F1 10.5 Tf
+1 0 0 1 60 492 Tm
+(day 30. Milestone 2 - Backend API Complete: day 68. Milestone 3 - Frontend Integration) Tj
+/F1 10.5 Tf
+1 0 0 1 60 476.5 Tm
+(Complete: day 102. Milestone 4 - UAT Sign-off: day 128. Final Delivery: day 150.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 451.7 Tm
+(4. Payment Terms) Tj
+/F1 10.5 Tf
+1 0 0 1 60 436.2 Tm
+(Client shall pay Contractor a fixed monthly retainer of USD 38,000, invoiced monthly in) Tj
+/F1 10.5 Tf
+1 0 0 1 60 420.7 Tm
+(arrears, payable Net 30. Milestone-based bonus payments of USD 6,000 apply upon on-time) Tj
+/F1 10.5 Tf
+1 0 0 1 60 405.2 Tm
+(completion of Milestones 2 and 3.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 380.4 Tm
+(5. Data Protection) Tj
+/F1 10.5 Tf
+1 0 0 1 60 364.9 Tm
+(Any Contractor-caused exposure of Protected Health Information \(PHI\) triggers full liability) Tj
+/F1 10.5 Tf
+1 0 0 1 60 349.4 Tm
+(on the part of Contractor, with no cap on damages.) Tj
+/F1 12.5 Tf
+1 0 0 1 60 324.6 Tm
+(6. Termination) Tj
+/F1 10.5 Tf
+1 0 0 1 60 309.1 Tm
+(Either party may terminate this SOW for cause with thirty \(30\) days written notice. Client) Tj
+/F1 10.5 Tf
+1 0 0 1 60 293.6 Tm
+(shall be liable for all fees accrued through the termination effective date plus a wind-down) Tj
+/F1 10.5 Tf
+1 0 0 1 60 278.1 Tm
+(fee equal to three \(3\) weeks of retainer.) Tj
+/F1 10.5 Tf
+1 0 0 1 60 253.3 Tm
+(IN WITNESS WHEREOF, the parties have executed this Statement of Work as of the date first) Tj
+/F1 10.5 Tf
+1 0 0 1 60 237.8 Tm
+(written above.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /Resources << /Font << /F1 1 0 R >> >> /MediaBox [0 0 612 792] /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+6 0 obj
+<< /Title (Statement of Work - Patient Portal) /Producer (ContractIQ Demo Generator) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002727 00000 n 
+0000002853 00000 n 
+0000002912 00000 n 
+0000002961 00000 n 
+trailer
+<< /Size 7 /Root 5 0 R /Info 6 0 R >>
+startxref
+3064
+%%EOF

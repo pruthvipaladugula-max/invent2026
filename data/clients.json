@@ -1,0 +1,95 @@
+{
+  "clients": [
+    {
+      "id": "acme-retail",
+      "name": "Acme Retail Holdings",
+      "industry": "Retail & E-commerce",
+      "initials": "AR",
+      "projects": [
+        {
+          "id": "acme-vendor-ops",
+          "name": "Vendor & Cloud Operations",
+          "description": "Ongoing vendor services contracts powering Acme's cloud infrastructure.",
+          "contracts": [
+            { "id": "acme-nimbus", "name": "NimbusCloud Vendor Agreement", "type": "vendor", "dataFile": "data/contracts/acme-nimbus.json" },
+            { "id": "acme-nimbus-migration", "name": "NimbusCloud Migration SOW", "type": "engagement", "dataFile": "data/contracts/acme-nimbus-migration.json" },
+            { "id": "acme-nimbus-addendum", "name": "Data Residency Addendum (Draft)", "type": "presignoff", "dataFile": "data/contracts/acme-nimbus-addendum.json" },
+            { "id": "acme-nimbus-nda", "name": "Mutual NDA", "type": "nda", "dataFile": "data/contracts/acme-nimbus-nda.json" }
+          ]
+        },
+        {
+          "id": "acme-portal-revamp",
+          "name": "Customer Portal Revamp",
+          "description": "New engagement to rebuild Acme's customer self-service portal.",
+          "contracts": [
+            { "id": "acme-phoenix", "name": "Project Phoenix SOW", "type": "engagement", "dataFile": "data/contracts/acme-phoenix.json" }
+          ]
+        },
+        {
+          "id": "acme-legal-review",
+          "name": "Legal Pre-Signoff Queue",
+          "description": "Draft agreements awaiting legal review before signature.",
+          "contracts": [
+            { "id": "acme-quantum", "name": "Quantum Retail Draft MSA", "type": "presignoff", "dataFile": "data/contracts/acme-quantum.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "northwind-mfg",
+      "name": "Northwind Manufacturing",
+      "industry": "Industrial Manufacturing",
+      "initials": "NM",
+      "projects": [
+        {
+          "id": "northwind-supplier-logistics",
+          "name": "Supplier & Logistics",
+          "description": "Parts supply agreements for Northwind's production lines.",
+          "contracts": [
+            { "id": "northwind-steelforge", "name": "SteelForge Supply Agreement", "type": "vendor", "dataFile": "data/contracts/northwind-steelforge.json" }
+          ]
+        },
+        {
+          "id": "northwind-plant-automation",
+          "name": "Plant Automation Rollout",
+          "description": "Line 3 robotics integration engagement.",
+          "contracts": [
+            { "id": "northwind-automation", "name": "Line 3 Automation SOW", "type": "engagement", "dataFile": "data/contracts/northwind-automation.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brightwave-health",
+      "name": "BrightWave Health",
+      "industry": "Healthcare Services",
+      "initials": "BH",
+      "projects": [
+        {
+          "id": "brightwave-vendor-monitoring",
+          "name": "Vendor Risk Monitoring",
+          "description": "Medical supply vendor agreements under active risk monitoring.",
+          "contracts": [
+            { "id": "brightwave-medsupply", "name": "MedSupply Distribution Agreement", "type": "vendor", "dataFile": "data/contracts/brightwave-medsupply.json" }
+          ]
+        },
+        {
+          "id": "brightwave-portal-engagement",
+          "name": "Patient Portal Engagement",
+          "description": "New engagement to modernize the patient-facing portal.",
+          "contracts": [
+            { "id": "brightwave-portal", "name": "Patient Portal SOW", "type": "engagement", "dataFile": "data/contracts/brightwave-portal.json" }
+          ]
+        },
+        {
+          "id": "brightwave-legal-review",
+          "name": "Legal Pre-Signoff",
+          "description": "Draft agreements awaiting legal review before signature.",
+          "contracts": [
+            { "id": "brightwave-dpa", "name": "Third-Party Analytics Draft DPA", "type": "presignoff", "dataFile": "data/contracts/brightwave-dpa.json" }
+          ]
+        }
+      ]
+    }
+  ]
+}

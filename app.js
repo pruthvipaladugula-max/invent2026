@@ -3,32 +3,8 @@ if (localStorage.getItem('loggedIn') !== 'true') {
 }
 
 // =====================================================================
-// Project registry
+// Data loading
 // =====================================================================
-
-var PROJECTS = {
-  project1: {
-    name: 'Vendor Risk Monitor',
-    icon: '🚩',
-    shortDesc: 'Payment terms, auto-renewal & risk flags for a signed vendor contract.',
-    dataFile: 'data/project1.json',
-    render: renderProject1
-  },
-  project2: {
-    name: 'New Engagement',
-    icon: '👥',
-    shortDesc: 'Resourcing needs and milestones for a new project SOW.',
-    dataFile: 'data/project2.json',
-    render: renderProject2
-  },
-  project3: {
-    name: 'Pre-Signoff Review',
-    icon: '🔍',
-    shortDesc: 'What to check before signing a draft agreement.',
-    dataFile: 'data/project3.json',
-    render: renderProject3
-  }
-};
 
 var dataCache = {};
 
@@ -179,17 +155,17 @@ function docHeaderHtml(data, statusBannerHtml) {
 }
 
 // =====================================================================
-// Project 1 — Vendor Risk Monitor
+// Vendor contracts — version switcher + comparison
 // =====================================================================
 
 var activeVersions = {};
-var compareModeProjects = {};
+var compareModeContracts = {};
 
-function renderVersionSwitcher(projectKey, versions, activeVersion) {
+function renderVersionSwitcher(contractId, versions, activeVersion) {
   var html = '<div class="version-switcher">';
   versions.forEach(function (v) {
     var isActive = v.version === activeVersion;
-    html += '<button class="version-tab' + (isActive ? ' active' : '') + '" data-action="switch-version" data-project-key="' + projectKey + '" data-version="' + v.version + '">'
+    html += '<button class="version-tab' + (isActive ? ' active' : '') + '" data-action="switch-version" data-contract-id="' + contractId + '" data-version="' + v.version + '">'
       + '<span class="version-tab-name">' + escapeHtml(v.label) + '</span>'
       + '<span class="badge ' + (v.statusLabel === 'Current' ? 'badge-low' : 'badge-neutral') + '">' + escapeHtml(v.statusLabel) + '</span>'
       + '</button>';
@@ -261,28 +237,34 @@ function renderVersionComparison(data) {
   return html;
 }
 
-function renderProject1(data) {
-  var activeVersion = activeVersions.project1 || data.latestVersion;
+function renderVendorContract(data) {
+  var contractId = data.contractId;
+  var activeVersion = activeVersions[contractId] || data.latestVersion;
   var version = data.versions.find(function (v) { return v.version === activeVersion; }) || data.versions[0];
   var viewData = Object.assign({ title: data.title, vendor: data.vendor }, version);
-  var compareMode = !!compareModeProjects.project1;
+  var compareMode = !!compareModeContracts[contractId];
+  var hasMultipleVersions = data.versions.length > 1;
 
-  var html = '<div class="view-toggle-row">';
-  html += compareMode
-    ? '<div class="project-tag" style="margin:0;">Comparing ' + data.versions.length + ' versions</div>'
-    : renderVersionSwitcher('project1', data.versions, version.version);
-  html += '<button class="btn btn-outline compare-toggle-btn" data-action="toggle-compare" data-project-key="project1">'
-    + (compareMode ? '📑 Back to Tab View' : '🔀 Compare Versions') + '</button>';
-  html += '</div>';
+  var html = '';
 
-  if (compareMode) {
-    html += renderVersionComparison(data);
-    return html;
+  if (hasMultipleVersions) {
+    html += '<div class="view-toggle-row">';
+    html += compareMode
+      ? '<div class="project-tag" style="margin:0;">Comparing ' + data.versions.length + ' versions</div>'
+      : renderVersionSwitcher(contractId, data.versions, version.version);
+    html += '<button class="btn btn-outline compare-toggle-btn" data-action="toggle-compare" data-contract-id="' + contractId + '">'
+      + (compareMode ? '📑 Back to Tab View' : '🔀 Compare Versions') + '</button>';
+    html += '</div>';
+
+    if (compareMode) {
+      html += renderVersionComparison(data);
+      return html;
+    }
   }
 
-  if (version.statusLabel !== 'Current') {
+  if (hasMultipleVersions && version.statusLabel !== 'Current') {
     html += '<div class="status-banner">🗂️ You are viewing a superseded version (' + escapeHtml(version.version) + '). '
-      + '<a href="#" data-action="switch-version" data-project-key="project1" data-version="' + data.latestVersion + '" style="color:inherit;text-decoration:underline;">Jump to current version</a></div>';
+      + '<a href="#" data-action="switch-version" data-contract-id="' + contractId + '" data-version="' + data.latestVersion + '" style="color:inherit;text-decoration:underline;">Jump to current version</a></div>';
   } else if (version.changeSummary && version.changeSummary.length) {
     html += '<div class="status-banner" style="background:var(--green-bg);color:var(--green);">✅ Amended from ' + escapeHtml(data.versions.find(function (v) { return v.version !== version.version; }).version) + ' — '
       + version.changeSummary.length + ' term' + (version.changeSummary.length === 1 ? '' : 's') + ' changed</div>';
@@ -367,7 +349,7 @@ function renderProject1(data) {
 }
 
 // =====================================================================
-// Project 2 — New Engagement Resourcing
+// Engagement contracts — resourcing
 // =====================================================================
 
 function computeTeamSuggestions(resourceRequirements, teamMembers) {
@@ -384,7 +366,7 @@ function computeTeamSuggestions(resourceRequirements, teamMembers) {
   });
 }
 
-function renderProject2(data) {
+function renderEngagementContract(data) {
   return loadJSON('data/team.json').then(function (team) {
     var html = docHeaderHtml(data);
 
@@ -432,7 +414,8 @@ function renderProject2(data) {
     html += '<div class="timeline">';
     data.timeline.milestones.forEach(function (m) {
       var mDate = resolveOffsetDate(m.offsetDays);
-      var synced = isEventSynced('p2-' + m.id);
+      var eventId = data.contractId + '-' + m.id;
+      var synced = isEventSynced(eventId);
       var isPast = daysUntil(mDate) < 0;
       html += '<div class="timeline-item' + (isPast ? ' done' : '') + '">'
         + '<div class="timeline-dot"></div>'
@@ -440,7 +423,7 @@ function renderProject2(data) {
         + '<div class="timeline-card-top"><div class="timeline-card-title">' + escapeHtml(m.name) + '</div><div class="timeline-card-date">' + formatDate(mDate) + '</div></div>'
         + '<div class="timeline-card-desc">' + escapeHtml(m.description) + '</div>'
         + '<div class="timeline-card-actions">'
-        + '<button class="btn btn-primary" data-action="sync-event" data-event-id="p2-' + m.id + '" data-event-title="' + escapeHtml(m.name) + '" ' + (synced ? 'disabled' : '') + '>'
+        + '<button class="btn btn-primary" data-action="sync-event" data-event-id="' + eventId + '" data-event-title="' + escapeHtml(m.name) + '" ' + (synced ? 'disabled' : '') + '>'
         + (synced ? '✓ Synced to Google Calendar' : '📆 Sync to Google Calendar') + '</button>'
         + '</div>'
         + '</div>'
@@ -453,10 +436,10 @@ function renderProject2(data) {
 }
 
 // =====================================================================
-// Project 3 — Pre-Signoff Review
+// Pre-signoff contracts — review
 // =====================================================================
 
-function renderProject3(data) {
+function renderPresignoffContract(data) {
   var statusBanner = '<div class="status-banner">⏳ ' + escapeHtml(data.status) + '</div>';
   var html = docHeaderHtml(data, '<div style="margin-top:8px;">' + statusBanner + '</div>');
 
@@ -481,7 +464,208 @@ function renderProject3(data) {
 }
 
 // =====================================================================
-// Dashboard / sidebar / navigation
+// NDA contracts
+// =====================================================================
+
+function renderNdaContract(data) {
+  var html = docHeaderHtml(data);
+
+  var expiryDate = resolveOffsetDate(data.confidentiality.expiryOffsetDays);
+  var daysLeft = daysUntil(expiryDate);
+  var urgency = daysLeft < 0 ? 'overdue' : (daysLeft <= 30 ? 'urgent' : 'normal');
+
+  html += '<div class="section-heading">📋 Extracted Terms</div>';
+  html += '<div class="alert-box countdown-alert ' + urgency + '">'
+    + '<div class="countdown-alert-num"><div class="countdown-num">' + (daysLeft >= 0 ? daysLeft : 0) + '</div><div class="countdown-label">days left</div></div>'
+    + '<div class="alert-body">'
+    + '<div class="alert-title">Confidentiality term ends ' + formatDate(expiryDate) + '</div>'
+    + '<div class="alert-desc">' + escapeHtml(data.confidentiality.survivalNotes) + '</div>'
+    + '</div>'
+    + '</div>';
+
+  html += '<div class="info-grid">';
+  html += '<div class="info-card">'
+    + '<div class="info-card-title">🔒 Confidentiality Term</div>'
+    + '<div class="info-card-value">' + data.confidentiality.termYears + ' year' + (data.confidentiality.termYears === 1 ? '' : 's') + '</div>'
+    + '<div class="info-card-detail">From date of each disclosure</div>'
+    + '</div>';
+
+  html += '<div class="info-card">'
+    + '<div class="info-card-title">📤 Permitted Exclusions</div>'
+    + data.permittedExclusions.map(function (ex) {
+        return '<div class="info-card-detail" style="margin-bottom:6px;">• ' + escapeHtml(ex) + '</div>';
+      }).join('')
+    + '</div>';
+
+  html += '<div class="info-card">'
+    + '<div class="info-card-title">⚖️ Remedies for Breach</div>'
+    + data.remedies.map(function (r) {
+        return '<div class="info-card-detail" style="margin-bottom:8px;"><strong style="color:var(--ink);">' + escapeHtml(r.label) + '</strong> ' + severityBadge(r.severity) + '<br>' + escapeHtml(r.detail) + '</div>';
+      }).join('')
+    + '</div>';
+  html += '</div>';
+
+  html += '<div class="section-heading">🚩 Risk Flags</div>';
+  data.riskFlags.forEach(function (f) {
+    html += '<div class="flag-card sev-' + f.severity + '">'
+      + '<div class="flag-card-top"><div class="flag-card-title">' + escapeHtml(f.term) + '</div>' + severityBadge(f.severity) + '</div>'
+      + '<div class="flag-card-excerpt">&ldquo;' + escapeHtml(f.excerpt) + '&rdquo;</div>'
+      + '<div class="flag-card-explain">' + escapeHtml(f.explanation) + '</div>'
+      + '</div>';
+  });
+
+  return html;
+}
+
+// =====================================================================
+// Contract type registry
+// =====================================================================
+
+var CONTRACT_TYPE_META = {
+  vendor: { icon: '🚩', render: renderVendorContract },
+  engagement: { icon: '👥', render: renderEngagementContract },
+  presignoff: { icon: '🔍', render: renderPresignoffContract },
+  nda: { icon: '🤝', render: renderNdaContract }
+};
+
+// =====================================================================
+// Client / Project / Contract navigation
+// =====================================================================
+
+var CLIENTS_DATA = null;
+var nav = { clientId: null, projectId: null, contractId: null };
+
+function findClient(id) {
+  return CLIENTS_DATA.clients.filter(function (c) { return c.id === id; })[0];
+}
+function findProject(client, id) {
+  return client.projects.filter(function (p) { return p.id === id; })[0];
+}
+function findContract(project, id) {
+  return project.contracts.filter(function (c) { return c.id === id; })[0];
+}
+
+var dashboardView = document.getElementById('dashboardView');
+var projectView = document.getElementById('projectView');
+var clientsRow = document.getElementById('clientsRow');
+var sidebarClientNameEl = document.getElementById('sidebarClientName');
+var sidebarList = document.getElementById('sidebarList');
+var contractTabs = document.getElementById('contractTabs');
+var contractDetail = document.getElementById('contractDetail');
+
+function showView(name) {
+  dashboardView.style.display = name === 'dashboard' ? '' : 'none';
+  projectView.style.display = name === 'project' ? 'block' : 'none';
+}
+
+function renderClientsDashboard() {
+  return loadJSON('data/clients.json').then(function (data) {
+    CLIENTS_DATA = data;
+    clientsRow.innerHTML = '';
+    data.clients.forEach(function (client) {
+      var totalProjects = client.projects.length;
+      var card = document.createElement('div');
+      card.className = 'card client-card';
+      card.innerHTML = '<div class="client-avatar">' + escapeHtml(client.initials) + '</div>'
+        + '<div class="card-title">' + escapeHtml(client.name) + '</div>'
+        + '<div class="card-desc">' + escapeHtml(client.industry) + ' &middot; ' + totalProjects + ' project' + (totalProjects === 1 ? '' : 's') + '</div>';
+      card.addEventListener('click', function () { openClient(client.id); });
+      clientsRow.appendChild(card);
+    });
+
+    var addCard = document.createElement('div');
+    addCard.className = 'card add-card';
+    addCard.innerHTML = '<div class="add-icon">+</div><div>Add Client</div>';
+    addCard.addEventListener('click', function () {
+      showToast('➕ Adding new clients isn’t wired up in this demo yet');
+    });
+    clientsRow.appendChild(addCard);
+  });
+}
+
+function openClient(clientId) {
+  nav.clientId = clientId;
+  var client = findClient(clientId);
+  var firstProject = client.projects[0];
+  nav.projectId = firstProject ? firstProject.id : null;
+  nav.contractId = firstProject && firstProject.contracts.length ? firstProject.contracts[0].id : null;
+
+  showView('project');
+  sidebarClientNameEl.innerHTML = '<div class="client-avatar" style="width:34px;height:34px;font-size:13px;border-radius:9px;">' + escapeHtml(client.initials) + '</div><span>' + escapeHtml(client.name) + '</span>';
+  renderContractNav();
+  renderContractDetailPane();
+}
+
+function renderContractNav() {
+  var client = findClient(nav.clientId);
+
+  sidebarList.innerHTML = '';
+  client.projects.forEach(function (project) {
+    var groupLabel = document.createElement('div');
+    groupLabel.className = 'sidebar-group-label';
+    groupLabel.textContent = project.name;
+    sidebarList.appendChild(groupLabel);
+
+    project.contracts.forEach(function (contract) {
+      var icon = (CONTRACT_TYPE_META[contract.type] || {}).icon || '📄';
+      var item = document.createElement('div');
+      item.className = 'sidebar-item nested' + (contract.id === nav.contractId ? ' active' : '');
+      item.innerHTML = '<div class="card-icon">' + icon + '</div><span>' + escapeHtml(contract.name) + '</span>';
+      item.addEventListener('click', function () { selectContract(project.id, contract.id); });
+      sidebarList.appendChild(item);
+    });
+  });
+
+  var addProjectItem = document.createElement('div');
+  addProjectItem.className = 'sidebar-item add-project-item';
+  addProjectItem.innerHTML = '<div class="card-icon">+</div><span>Add Project</span>';
+  addProjectItem.addEventListener('click', function () {
+    showToast('➕ Adding new projects isn’t wired up in this demo yet');
+  });
+  sidebarList.appendChild(addProjectItem);
+
+  var currentProject = findProject(client, nav.projectId);
+  contractTabs.innerHTML = '';
+  if (currentProject) {
+    currentProject.contracts.forEach(function (contract) {
+      var icon = (CONTRACT_TYPE_META[contract.type] || {}).icon || '📄';
+      var tab = document.createElement('button');
+      tab.className = 'contract-tab' + (contract.id === nav.contractId ? ' active' : '');
+      tab.innerHTML = '<span>' + icon + '</span><span>' + escapeHtml(contract.name) + '</span>';
+      tab.addEventListener('click', function () { selectContract(currentProject.id, contract.id); });
+      contractTabs.appendChild(tab);
+    });
+  }
+}
+
+function selectContract(projectId, contractId) {
+  nav.projectId = projectId;
+  nav.contractId = contractId;
+  renderContractNav();
+  renderContractDetailPane();
+}
+
+function renderContractDetailPane() {
+  var client = findClient(nav.clientId);
+  var project = findProject(client, nav.projectId);
+  var contractMeta = findContract(project, nav.contractId);
+  contractDetail.innerHTML = '<p>Loading extracted contract data...</p>';
+  if (!contractMeta) return;
+
+  var renderer = (CONTRACT_TYPE_META[contractMeta.type] || {}).render;
+  loadJSON(contractMeta.dataFile).then(function (data) {
+    var result = renderer(data);
+    if (result && typeof result.then === 'function') {
+      return result.then(function (htmlStr) {
+        contractDetail.innerHTML = htmlStr;
+      });
+    }
+    contractDetail.innerHTML = result;
+  });
+}
+
+// =====================================================================
+// Header / user menu
 // =====================================================================
 
 var userBox = document.getElementById('userBox');
@@ -502,78 +686,14 @@ document.getElementById('logoutBtn').addEventListener('click', function (e) {
   window.location.href = 'index.html';
 });
 
-var dashboardView = document.getElementById('dashboardView');
-var projectView = document.getElementById('projectView');
-var sidebarList = document.getElementById('sidebarList');
-var projectContent = document.getElementById('projectContent');
+document.getElementById('backToDashboard').addEventListener('click', function () {
+  showView('dashboard');
+});
 
-function renderSidebar(activeKey) {
-  sidebarList.innerHTML = '';
-  Object.keys(PROJECTS).forEach(function (key) {
-    var project = PROJECTS[key];
-    var item = document.createElement('div');
-    item.className = 'sidebar-item' + (key === activeKey ? ' active' : '');
-    item.innerHTML = '<div class="card-icon">' + project.icon + '</div><span>' + project.name + '</span>';
-    item.addEventListener('click', function () {
-      openProject(key);
-    });
-    sidebarList.appendChild(item);
-  });
-}
+renderClientsDashboard();
 
-var currentProjectKey = null;
-
-function renderProjectContent(key) {
-  var project = PROJECTS[key];
-  return loadJSON(project.dataFile).then(function (data) {
-    var result = project.render(data);
-    if (result && typeof result.then === 'function') {
-      return result.then(function (htmlStr) {
-        projectContent.innerHTML = htmlStr;
-      });
-    }
-    projectContent.innerHTML = result;
-  });
-}
-
-function openProject(key) {
-  dashboardView.style.display = 'none';
-  projectView.style.display = 'block';
-  renderSidebar(key);
-  projectContent.innerHTML = '<p>Loading extracted contract data...</p>';
-  currentProjectKey = key;
-  delete activeVersions[key];
-  delete compareModeProjects[key];
-  renderProjectContent(key);
-}
-
-function showDashboard() {
-  projectView.style.display = 'none';
-  dashboardView.style.display = 'block';
-}
-
-function renderDashboardCards() {
-  var cardsRow = document.getElementById('cardsRow');
-  cardsRow.innerHTML = '';
-  Object.keys(PROJECTS).forEach(function (key) {
-    var project = PROJECTS[key];
-    var card = document.createElement('div');
-    card.className = 'card';
-    card.dataset.key = key;
-    card.innerHTML = '<div class="card-icon">' + project.icon + '</div>' + escapeHtml(project.name) + '<div class="card-desc">' + escapeHtml(project.shortDesc) + '</div>';
-    card.addEventListener('click', function () {
-      openProject(key);
-    });
-    cardsRow.appendChild(card);
-  });
-}
-
-renderDashboardCards();
-
-document.getElementById('backToDashboard').addEventListener('click', showDashboard);
-
-// ---- Delegated clicks for in-project actions (calendar sync, version switch) ----
-projectContent.addEventListener('click', function (e) {
+// ---- Delegated clicks for in-contract actions (calendar sync, version switch, compare) ----
+contractDetail.addEventListener('click', function (e) {
   var target = e.target.closest('[data-action]');
   if (!target) return;
 
@@ -588,13 +708,13 @@ projectContent.addEventListener('click', function (e) {
     showToast('📆 &ldquo;' + eventTitle + '&rdquo; added to Google Calendar');
   } else if (action === 'switch-version') {
     e.preventDefault();
-    var projectKey = target.dataset.projectKey;
-    activeVersions[projectKey] = target.dataset.version;
-    renderProjectContent(projectKey);
+    var contractId = target.dataset.contractId;
+    activeVersions[contractId] = target.dataset.version;
+    renderContractDetailPane();
   } else if (action === 'toggle-compare') {
-    var comparePK = target.dataset.projectKey;
-    compareModeProjects[comparePK] = !compareModeProjects[comparePK];
-    renderProjectContent(comparePK);
+    var compareContractId = target.dataset.contractId;
+    compareModeContracts[compareContractId] = !compareModeContracts[compareContractId];
+    renderContractDetailPane();
   }
 });
 
