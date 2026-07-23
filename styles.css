@@ -116,9 +116,16 @@ header {
   text-align: center;
 }
 .greeting {
-  padding: 0 60px 32px;
+  padding: 0 60px 8px;
   font-size: 26px;
   font-weight: 600;
+}
+.app-intro {
+  padding: 0 60px 28px;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.6;
 }
 .cards-row {
   display: flex;
