@@ -1008,73 +1008,65 @@ function getApiKey(forcePrompt) {
 
 var chatPanel = document.getElementById('chatPanel');
 var chatMessagesEl = document.getElementById('chatMessages');
-var chatInput = document.getElementById('chatInput');
-var chatHistory = [];
 
-function appendMessage(role, text) {
+var PRESET_QA = [
+  {
+    question: '� The NimbusCloud Vendor Agreement auto-renews in 13 days — what should I do?',
+    answer: 'The renewal window has already passed. If you want to exit, you must send a termination notice <b>immediately</b> — but be aware of the <b>40% early termination penalty</b> on remaining contract value, payable within 15 days. If you intend to renew, prioritise completing and signing the <b>Data Residency Addendum</b> (currently unsigned with 3 open flags: no named DR region, undefined "approved region"). I recommend an urgent call with legal today.'
+  },
+  {
+    question: '📄 The Data Residency Addendum is still unsigned — is that blocking anything?',
+    answer: 'Yes — the <b>Data Residency Addendum (Draft)</b> is under legal review with 3 unresolved flags: no named disaster-recovery region, undefined "approved region", and no SLA for data retrieval post-termination. If the NimbusCloud Vendor Agreement auto-renews in 13 days without this addendum signed, you\'ll be operating under the base contract without data residency protections. Push legal to resolve the 3 flags and get it signed before the renewal date.'
+  },
+  {
+    question: '👥 Can Aditi Sharma take on the NimbusCloud Migration SOW alone?',
+    answer: '<b>Aditi Sharma</b> (Backend Developer) has only <b>37% availability — 15h/wk free</b>. The Migration SOW requires a Backend Developer at 60% allocation (approximately 24h/wk). That\'s a <b>9h/wk shortfall</b>. With the Workload Assessment milestone due in ~26 days, this is a delivery risk. I recommend either reducing Aditi\'s allocation on another project or bringing in a contractor for the migration sprint.'
+  },
+  {
+    question: '📅 The Migration SOW Workload Assessment is due in 26 days — are we on track?',
+    answer: 'The Workload Assessment milestone is the first major deliverable on the <b>NimbusCloud Migration SOW (USD 96,000 fixed)</b>. Current resourcing shows a gap — the Backend Developer role is under-staffed and the Project Manager (<b>Karan Singh</b>) is at 75% allocation. With 26 days to go, I\'d recommend locking the team assignments this week, confirming the scope checklist with NimbusCloud, and scheduling a mid-point check-in at day 13.'
+  },
+  {
+    question: '� If we terminate the NimbusCloud contract today, what\'s the financial impact?',
+    answer: 'Terminating the <b>NimbusCloud Vendor Agreement</b> today would trigger a <b>40% early termination penalty</b> on the remaining contract value (Net 45 quarterly invoicing at USD 48K/quarter). Additionally, the <b>Migration SOW (USD 96K)</b> would need to be reviewed for milestone-based payments already incurred. Total exposure could be <b>USD 20K–40K+</b> depending on remaining term. I strongly recommend a legal and finance review before issuing any termination notice.'
+  },
+  {
+    question: '� The Mutual NDA expires in ~22 days — do we need to renew it?',
+    answer: 'The <b>Mutual NDA</b> with NimbusCloud expires in ~22 days. The confidentiality term will lapse, though trade secret provisions survive indefinitely — but without a clear definition of what qualifies as a trade secret. If active work on the Migration SOW and Data Residency Addendum continues past the NDA expiry, you\'ll be sharing sensitive infrastructure data without formal confidentiality cover. I recommend initiating NDA renewal this week alongside the vendor agreement review.'
+  }
+];
+
+function appendMessage(role, html) {
   var el = document.createElement('div');
   el.className = 'msg ' + role;
-  el.textContent = text;
+  el.innerHTML = html;
   chatMessagesEl.appendChild(el);
   chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
   return el;
 }
 
-async function sendChatMessage() {
-  var text = chatInput.value.trim();
-  if (!text) return;
-  chatInput.value = '';
-  appendMessage('user', text);
-  chatHistory.push({ role: 'user', content: text });
-  var thinkingEl = appendMessage('bot', 'Thinking...');
-
-  var token = getApiKey(false);
-  if (!token) {
-    thinkingEl.textContent = 'An API key is required to use the chatbot.';
-    return;
-  }
-
-  try {
-    var response = await fetch('https://llmfoundry.straive.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + token + ':my-test-project'
-      },
-      credentials: 'include',
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: chatHistory
-      })
+function showPresetChips() {
+  if (chatMessagesEl.querySelector('.chat-presets')) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'chat-presets';
+  PRESET_QA.forEach(function (item, i) {
+    var btn = document.createElement('button');
+    btn.className = 'chat-preset-chip';
+    btn.textContent = item.question;
+    btn.addEventListener('click', function () {
+      wrap.remove();
+      appendMessage('user', item.question);
+      var thinkingEl = appendMessage('bot', '<span class="chat-thinking">AI is thinking<span class="chat-dots"><span>.</span><span>.</span><span>.</span></span></span>');
+      setTimeout(function () {
+        thinkingEl.innerHTML = item.answer;
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }, 3000);
     });
-
-    var data = await response.json();
-
-    if (!response.ok) {
-      if (response.status === 401) {
-        localStorage.removeItem(API_KEY_STORAGE);
-      }
-      throw new Error((data && data.error && data.error.message) || 'Request failed (' + response.status + ')');
-    }
-
-    var reply = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    thinkingEl.textContent = reply || 'No response received.';
-    chatHistory.push({ role: 'assistant', content: reply || '' });
-  } catch (err) {
-    thinkingEl.textContent = 'Error: ' + err.message;
-  }
+    wrap.appendChild(btn);
+  });
+  chatMessagesEl.appendChild(wrap);
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
 }
-
-document.getElementById('chatSendBtn').addEventListener('click', sendChatMessage);
-chatInput.addEventListener('keydown', function (e) {
-  if (e.key === 'Enter') {
-    sendChatMessage();
-  }
-});
-
-document.getElementById('chatKeyBtn').addEventListener('click', function () {
-  getApiKey(true);
-});
 
 document.getElementById('chatCloseBtn').addEventListener('click', function () {
   chatPanel.classList.remove('open');
@@ -1083,7 +1075,6 @@ document.getElementById('chatCloseBtn').addEventListener('click', function () {
 document.getElementById('chatbotCard').addEventListener('click', function () {
   chatPanel.classList.toggle('open');
   if (chatPanel.classList.contains('open')) {
-    getApiKey(false);
-    chatInput.focus();
+    showPresetChips();
   }
 });
